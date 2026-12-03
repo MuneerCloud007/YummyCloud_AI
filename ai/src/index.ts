@@ -1,30 +1,20 @@
+// Entry point for Vercel and Bun. Loads the real app from ./app.
+// If loading fails (e.g. a module can't be resolved on Vercel), every request answers
+// with the startup error instead of crashing the function, so the cause is visible.
 import { Hono } from 'hono'
-import { cors } from 'hono/cors'
-import { logger } from 'hono/logger'
-import api from './api'
-import whatsappRoutes from './api/whatsapp.routes'
 
-const app = new Hono()
+let app: Hono
+try {
+  app = (await import('./app')).default
+} catch (e: any) {
+  const message = [
+    `${e?.name ?? 'Error'}: ${e?.message ?? String(e)}`,
+    e?.specifier && `specifier=${e.specifier}`,
+    e?.referrer && `referrer=${e.referrer}`,
+  ].filter(Boolean).join(' | ')
+  console.error('[startup]', message)
+  app = new Hono()
+  app.all('*', (c) => c.json({ startupError: message }, 500))
+}
 
-app.use('*', logger())
-app.use('*', cors())
-
-app.get('/', (c) => c.json({ name: 'yummycloud-ai', status: 'ok' }))
-
-// All versioned endpoints live under /api/v1
-app.route('/api/v1', api)
-
-// WhatsApp webhook at /verify (the callback URL configured in Meta)
-app.route('/', whatsappRoutes)
-
-app.notFound((c) => c.json({ error: 'Not found' }, 404))
-
-// Supabase queries return { data, error } instead of throwing — handle those in controllers.
-// This catches anything unexpected that was thrown.
-app.onError((err, c) => {
-  console.error(err)
-  return c.json({ error: 'Internal server error' }, 500)
-})
-
-// Vercel (and Bun locally) both pick up the default export
 export default app
