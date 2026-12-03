@@ -42,7 +42,7 @@ ai/
 ├── .claude/Yummy Cloud Tech Food Court.md  # the original 10 qualification questions
 ├── .env.example                        # all env vars with placeholders (copy to .env, never commit .env)
 ├── vercel.json                         # "bunVersion": "1.x" — runs on Vercel's Bun runtime
-├── tsconfig.json                       # types: ["bun"]
+├── tsconfig.json                       # no "types" pin (Vercel build could not resolve bun types)
 └── package.json                        # "trustedDependencies": [] on purpose (see mem0)
 ```
 
