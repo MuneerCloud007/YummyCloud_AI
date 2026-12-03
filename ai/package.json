@@ -5,7 +5,7 @@
     "dev": "bun run --hot src/index.ts",
     "start": "bun run src/index.ts",
     "cli": "bun run src/cli/cli.ts",
-    "bundle": "bun build src/app.ts --target=bun --format=esm --outfile src/app.bundle.js"
+    "bundle": "mv .env .env.bundle-hold; bun build src/app.ts --target=bun --format=esm --env=disable --outfile src/app.bundle.js; mv .env.bundle-hold .env"
   },
   "dependencies": {
     "@ai-sdk/azure": "^4.0.136",

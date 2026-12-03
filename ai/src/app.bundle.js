@@ -34937,7 +34937,7 @@ import { createHmac, timingSafeEqual } from "crypto";
 var GRAPH_VERSION = process.env.WHATSAPP_GRAPH_VERSION || "v23.0";
 var MAX_TEXT_LENGTH = 4096;
 function accessToken() {
-  const token = "EAAMF9lXl17oBSEPNa2zJEDouYCFipaunDNyTYvBLurozVfqqQQLPUqdielLWSIQ0qlnOn7v7B6ivCODCZAKiPoVoCA2ydt59NuGSEZBa4ZBxinxFedxboTU1bJ12OZA1HYw8yDy4HEUsWtDiQ59g5nN1kvj9zZBwNL0X49Herwpc140FdRElfHo7B87cer9Il4AZDZD";
+  const token = process.env.WHATSAPP_ACCESS_TOKEN;
   if (!token)
     throw new Error("WHATSAPP_ACCESS_TOKEN is not set");
   return token;
@@ -35010,7 +35010,7 @@ function normalizePhone(raw2) {
   return `+${digits}`;
 }
 async function requireApiKey(c, next2) {
-  const expected = "qEHqHBLqeQpPVoaZKEWpjjb8uhSifPCLtTtu0ynp_uw";
+  const expected = process.env.SALESFORCE_API_KEY;
   if (!expected)
     return fail(c, 500, "SALESFORCE_API_KEY is not set on the server", "not_configured");
   const given = c.req.header("x-api-key") ?? "";
@@ -81140,7 +81140,7 @@ var client = null;
 function getClient() {
   if (client)
     return client;
-  const apiKey = "m0-bkyS11Liga3p8VhxSXRsLwTxHYYucZrrl9cPQRIv";
+  const apiKey = process.env.MEM0_API_KEY;
   if (!apiKey)
     throw new Error("MEM0_API_KEY is not set");
   client = new index_default({ apiKey });
@@ -94586,7 +94586,7 @@ function unsupportedOptionWarnings(options, details) {
 
 // src/ai/model.ts
 var MODEL_ID = "gpt-5-mini";
-var DEPLOYMENT_NAME = "gpt-5-mini";
+var DEPLOYMENT_NAME = process.env.AZURE_DEPLOYMENT_NAME || MODEL_ID;
 var model = azure(DEPLOYMENT_NAME, { modelId: MODEL_ID });
 var modelProviderOptions = {
   azure: {
@@ -95282,7 +95282,7 @@ function env(name6) {
   return value;
 }
 function isSalesforceConfigured() {
-  return Boolean("8A21556F2F94997288FE77E99BCFFDF216C2EDAC683050DDB44D30F8FF7733CC");
+  return Boolean(process.env.SALESFORCE_INSTANCE_URL && process.env.SALESFORCE_CLIENT_ID && process.env.SALESFORCE_CLIENT_SECRET);
 }
 var cachedToken = null;
 async function getToken(refresh = false) {
@@ -95307,7 +95307,7 @@ async function getToken(refresh = false) {
   return cachedToken;
 }
 async function sendInboundEvent(payload) {
-  const path = "/services/apexrest/whatsapp/inbound";
+  const path = process.env.SALESFORCE_INBOUND_PATH || "/services/apexrest/whatsapp/inbound";
   for (let attempt = 0;attempt < 2; attempt++) {
     const token = await getToken(attempt > 0);
     const res = await fetch(`${token.instanceUrl}${path}`, {
