@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Check_In_Highlights</fullName>
+    <fields>Name</fields>
+    <fields>Lead__c</fields>
+    <fields>Salesperson__c</fields>
+    <fields>Status__c</fields>
+    <fields>Check_In_Time__c</fields>
+    <fields>Distance_Travelled_Km__c</fields>
+    <fields>Travel_Expense__c</fields>
+    <label>Check In Highlights</label>
+</CompactLayout>

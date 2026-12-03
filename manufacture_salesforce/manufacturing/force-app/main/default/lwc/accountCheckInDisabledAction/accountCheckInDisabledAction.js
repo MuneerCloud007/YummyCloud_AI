@@ -1,0 +1,1 @@
+import { LightningElement } from 'lwc'; import { CloseActionScreenEvent } from 'lightning/actions'; export default class AccountCheckInDisabledAction extends LightningElement { handleClose() { this.dispatchEvent(new CloseActionScreenEvent()); } }

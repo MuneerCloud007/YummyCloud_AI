@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Check In</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Check Ins</value>
+    </caseValues>
+    <layouts>
+        <layout>Check In Layout</layout>
+        <sections>
+            <label><!-- Check-In Summary --></label>
+            <section>Check-In Summary</section>
+        </sections>
+        <sections>
+            <label><!-- Location Accuracy --></label>
+            <section>Location Accuracy</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+        <sections>
+            <label><!-- Travel --></label>
+            <section>Travel</section>
+        </sections>
+        <sections>
+            <label><!-- TravelNote --></label>
+            <section>TravelNote</section>
+        </sections>
+        <sections>
+            <label><!-- Visit --></label>
+            <section>Visit</section>
+        </sections>
+    </layouts>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- A check-in must belong to exactly one Lead or Account. --></errorMessage>
+        <name>Exactly_One_Visited_Record</name>
+    </validationRules>
+</CustomObjectTranslation>

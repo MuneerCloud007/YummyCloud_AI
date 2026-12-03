@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WhatsApp_Number__c</fullName>
+    <label>WhatsApp Number</label>
+    <description>Customer WhatsApp number in E.164 format (e.g. +919876543210). Used to match the Lead with the Node.js chat.</description>
+    <type>Text</type>
+    <length>20</length>
+    <unique>true</unique>
+    <externalId>true</externalId>
+    <caseSensitive>false</caseSensitive>
+    <required>false</required>
+</CustomField>

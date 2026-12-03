@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Closed_Lost_Reason_Required</fullName>
+    <active>false</active>
+    <description>Validates if Opportunity is Closed Lost then Closed Lost Reason field should be filled.</description>
+    <errorConditionFormula>AND(
+ISPICKVAL(StageName , &quot;Closed Lost&quot;),
+ISBLANK(Closed_Lost_Reason__c)
+)</errorConditionFormula>
+    <errorDisplayField>Closed_Lost_Reason__c</errorDisplayField>
+    <errorMessage>Please enter the Closed Lost Reason when the Opportunity Stage is Closed Lost.</errorMessage>
+</ValidationRule>

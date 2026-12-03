@@ -1,0 +1,138 @@
+<template>
+    <lightning-quick-action-panel header={header}>
+        <div class="body slds-is-relative">
+            <template lwc:if={isLoading}>
+                <div class="status">
+                    <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+                </div>
+            </template>
+
+            <template lwc:if={isLocating}>
+                <div class="status">
+                    <lightning-spinner alternative-text="Getting location" size="small"></lightning-spinner>
+                    <p class="status-text">{locatingText}</p>
+                </div>
+            </template>
+
+            <template lwc:if={isSaving}>
+                <div class="status">
+                    <lightning-spinner alternative-text="Saving" size="small"></lightning-spinner>
+                    <p class="status-text">{savingText}</p>
+                </div>
+            </template>
+
+            <template lwc:if={isWrongStep}>
+                <div class="slds-notify slds-notify_alert slds-alert_warning" role="status">
+                    <span>{wrongStepMessage}</span>
+                </div>
+                <template lwc:if={openVisitUrl}>
+                    <p class="slds-m-top_small">
+                        <a href={openVisitUrl}>Go to {openVisitName}</a>
+                    </p>
+                </template>
+            </template>
+
+            <template lwc:if={isConverted}>
+                <div class="slds-notify slds-notify_alert slds-alert_warning" role="alert">
+                    <span>This lead is converted. Check-ins can't be added.</span>
+                </div>
+            </template>
+
+            <template lwc:if={isNoAddress}>
+                <div class="slds-notify slds-notify_alert slds-alert_warning" role="alert">
+                    <span>{addressProblem}</span>
+                </div>
+            </template>
+
+            <template lwc:if={isNotFound}>
+                <div class="slds-notify slds-notify_alert slds-alert_warning" role="alert">
+                    <span>{notFoundMessage}</span>
+                </div>
+                <p class="slds-m-top_small">
+                    Open the lead's <b>Details</b>, correct the spelling of the <b>City</b> (and <b>Street</b>), and save. The address is
+                    located again in about a minute; then check in.
+                </p>
+            </template>
+
+            <template lwc:if={isNotes}>
+                <p class="customer">{openVisitName}</p>
+                <div class="details slds-m-bottom_small">
+                    <div class="detail">
+                        <span class="dot dot-in"></span>
+                        <div class="detail-body">
+                            <p class="detail-title">
+                                Check-in
+                                <lightning-formatted-date-time class="detail-time" value={startTime} hour="2-digit" minute="2-digit"></lightning-formatted-date-time>
+                            </p>
+                            <p class="detail-place">{startPlace}</p>
+                        </div>
+                    </div>
+                    <div class="detail">
+                        <span class="dot dot-out"></span>
+                        <div class="detail-body">
+                            <p class="detail-title">
+                                Check-out
+                                <lightning-formatted-date-time class="detail-time" value={capturedAt} hour="2-digit" minute="2-digit"></lightning-formatted-date-time>
+                            </p>
+                            <p class="detail-place">{capturedPlace}</p>
+                            <p class="detail-accuracy">{capturedAccuracy}</p>
+                        </div>
+                    </div>
+                </div>
+                <lightning-textarea
+                    label="Travel note"
+                    placeholder="Write visit notes..."
+                    value={notes}
+                    onchange={handleNotesChange}
+                    max-length="32000"
+                ></lightning-textarea>
+            </template>
+
+            <template lwc:if={isDone}>
+                <p class="customer">{resultTitle}</p>
+                <div class="details">
+                    <div class="detail">
+                        <span class="dot dot-in"></span>
+                        <div class="detail-body">
+                            <p class="detail-title">
+                                Check-in
+                                <lightning-formatted-date-time class="detail-time" value={resultTime} hour="2-digit" minute="2-digit"></lightning-formatted-date-time>
+                            </p>
+                            <p class="detail-place">{capturedPlace}</p>
+                            <p class="detail-accuracy">{capturedAccuracy}</p>
+                            <template lwc:if={resultFromLead}>
+                                <p class="detail-accuracy">{resultFromLead}</p>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <template lwc:if={isError}>
+                <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                    <span>{errorMessage}</span>
+                </div>
+            </template>
+        </div>
+
+        <div slot="footer">
+            <template lwc:if={isNotes}>
+                <!-- Done checks out; the travel note is optional (an empty note is fine). -->
+                <lightning-button variant="brand" label="Done" onclick={handleDoneCheckOut} disabled={submitDisabled}></lightning-button>
+            </template>
+            <template lwc:elseif={isError}>
+                <lightning-button label="Close" onclick={handleCancel} class="slds-m-right_x-small"></lightning-button>
+                <lightning-button variant="brand" label="Retry" onclick={handleRetry}></lightning-button>
+            </template>
+            <template lwc:elseif={isDone}>
+                <lightning-button variant="brand" label="Done" onclick={handleDone}></lightning-button>
+            </template>
+            <template lwc:elseif={isInfoOnly}>
+                <lightning-button variant="brand" label="OK" onclick={handleCancel}></lightning-button>
+            </template>
+            <template lwc:else>
+                <lightning-button label="Cancel" onclick={handleCancel} disabled={isSaving}></lightning-button>
+            </template>
+        </div>
+    </lightning-quick-action-panel>
+</template>

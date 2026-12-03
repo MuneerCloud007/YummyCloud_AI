@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>QuoteId</fullName>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>Quote.OpportunityId</field>
+            <operation>equals</operation>
+            <valueField>$Source.OpportunityId</valueField>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>

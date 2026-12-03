@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>WhatsApp Config</label>
+    <pluralLabel>WhatsApp Configs</pluralLabel>
+    <description>Settings for the YummyCloud AI WhatsApp integration. Use the record named Default.</description>
+    <visibility>Public</visibility>
+</CustomObject>

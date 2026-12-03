@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Good</fullName>
+        <default>false</default>
+        <label>Good</label>
+    </customValue>
+    <customValue>
+        <fullName>Watch</fullName>
+        <default>false</default>
+        <label>Watch</label>
+    </customValue>
+    <customValue>
+        <fullName>Hold</fullName>
+        <default>false</default>
+        <label>Hold</label>
+    </customValue>
+    <customValue>
+        <fullName>Stop Ship</fullName>
+        <default>false</default>
+        <label>Stop Ship</label>
+    </customValue>
+    <masterLabel>Credit Status</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Products_Interested__c</fullName>
+    <label>Products Interested</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Bare Shell / Custom Office Space</fullName>
+                <default>false</default>
+                <label>Bare Shell / Custom Office Space</label>
+            </value>
+            <value>
+                <fullName>Ready-to-Move Office Space</fullName>
+                <default>false</default>
+                <label>Ready-to-Move Office Space</label>
+            </value>
+            <value>
+                <fullName>Managed Workspace (Serenia)</fullName>
+                <default>false</default>
+                <label>Managed Workspace (Serenia)</label>
+            </value>
+            <value>
+                <fullName>Co-working / Dedicated Desks</fullName>
+                <default>false</default>
+                <label>Co-working / Dedicated Desks</label>
+            </value>
+            <value>
+                <fullName>Virtual Office Space</fullName>
+                <default>false</default>
+                <label>Virtual Office Space</label>
+            </value>
+            <value>
+                <fullName>Meeting &amp; Board Rooms</fullName>
+                <default>false</default>
+                <label>Meeting &amp; Board Rooms</label>
+            </value>
+            <value>
+                <fullName>Training &amp; Seminar Halls</fullName>
+                <default>false</default>
+                <label>Training &amp; Seminar Halls</label>
+            </value>
+            <value>
+                <fullName>Event &amp; Celebration Spaces</fullName>
+                <default>false</default>
+                <label>Event &amp; Celebration Spaces</label>
+            </value>
+            <value>
+                <fullName>Showroom &amp; Studio Space</fullName>
+                <default>false</default>
+                <label>Showroom &amp; Studio Space</label>
+            </value>
+            <value>
+                <fullName>Film &amp; Ad Shoot Venue</fullName>
+                <default>false</default>
+                <label>Film &amp; Ad Shoot Venue</label>
+            </value>
+            <value>
+                <fullName>Full Office Floor Lease</fullName>
+                <default>false</default>
+                <label>Full Office Floor Lease</label>
+            </value>
+            <value>
+                <fullName>Custom Built-to-Suit Campus</fullName>
+                <default>false</default>
+                <label>Custom Built-to-Suit Campus</label>
+            </value>
+            <value>
+                <fullName>Kitchen</fullName>
+                <default>false</default>
+                <label>Kitchen</label>
+            </value>
+            <value>
+                <fullName>Hand Knotted Carpets</fullName>
+                <default>false</default>
+                <label>Hand Knotted Carpets</label>
+            </value>
+            <value>
+                <fullName>Hand Tufted Carpets</fullName>
+                <default>false</default>
+                <label>Hand Tufted Carpets</label>
+            </value>
+            <value>
+                <fullName>Hand Woven Carpets</fullName>
+                <default>false</default>
+                <label>Hand Woven Carpets</label>
+            </value>
+            <value>
+                <fullName>Modern Carpets</fullName>
+                <default>false</default>
+                <label>Modern Carpets</label>
+            </value>
+            <value>
+                <fullName>Traditional Carpets</fullName>
+                <default>false</default>
+                <label>Traditional Carpets</label>
+            </value>
+            <value>
+                <fullName>Contemporary Carpets</fullName>
+                <default>false</default>
+                <label>Contemporary Carpets</label>
+            </value>
+            <value>
+                <fullName>Persian Carpets</fullName>
+                <default>false</default>
+                <label>Persian Carpets</label>
+            </value>
+            <value>
+                <fullName>Silk Carpets</fullName>
+                <default>false</default>
+                <label>Silk Carpets</label>
+            </value>
+            <value>
+                <fullName>Wool Carpets</fullName>
+                <default>false</default>
+                <label>Wool Carpets</label>
+            </value>
+            <value>
+                <fullName>Custom / Bespoke Carpets</fullName>
+                <default>false</default>
+                <label>Custom / Bespoke Carpets</label>
+            </value>
+            <value>
+                <fullName>Scalpel Handle</fullName>
+                <default>false</default>
+                <label>Scalpel Handle</label>
+            </value>
+            <value>
+                <fullName>Surgical Scissors</fullName>
+                <default>false</default>
+                <label>Surgical Scissors</label>
+            </value>
+            <value>
+                <fullName>Tissue Forceps</fullName>
+                <default>false</default>
+                <label>Tissue Forceps</label>
+            </value>
+            <value>
+                <fullName>Hemostatic Clamp</fullName>
+                <default>false</default>
+                <label>Hemostatic Clamp</label>
+            </value>
+            <value>
+                <fullName>Needle Holder</fullName>
+                <default>false</default>
+                <label>Needle Holder</label>
+            </value>
+            <value>
+                <fullName>Wound Retractor</fullName>
+                <default>false</default>
+                <label>Wound Retractor</label>
+            </value>
+            <value>
+                <fullName>Surgical Sutures</fullName>
+                <default>false</default>
+                <label>Surgical Sutures</label>
+            </value>
+            <value>
+                <fullName>Skin Stapler</fullName>
+                <default>false</default>
+                <label>Skin Stapler</label>
+            </value>
+            <value>
+                <fullName>Suction Tip</fullName>
+                <default>false</default>
+                <label>Suction Tip</label>
+            </value>
+            <value>
+                <fullName>Cautery Pencil</fullName>
+                <default>false</default>
+                <label>Cautery Pencil</label>
+            </value>
+            <value>
+                <fullName>BobCAD-CAM V38</fullName>
+                <default>false</default>
+                <label>BobCAD-CAM V38</label>
+            </value>
+            <value>
+                <fullName>BobCAM V13 for SOLIDWORKS</fullName>
+                <default>false</default>
+                <label>BobCAM V13 for SOLIDWORKS</label>
+            </value>
+            <value>
+                <fullName>SOLIDWORKS OEM</fullName>
+                <default>false</default>
+                <label>SOLIDWORKS OEM</label>
+            </value>
+            <value>
+                <fullName>ENCY - CAD/CAM for 2.5D and 3D milling</fullName>
+                <default>false</default>
+                <label>ENCY - CAD/CAM for 2.5D and 3D milling</label>
+            </value>
+            <value>
+                <fullName>ENCY CAM Nesting</fullName>
+                <default>false</default>
+                <label>ENCY CAM Nesting</label>
+            </value>
+            <value>
+                <fullName>ENCY - CAD/CAM for Lathe</fullName>
+                <default>false</default>
+                <label>ENCY - CAD/CAM for Lathe</label>
+            </value>
+            <value>
+                <fullName>ENCY Rotary: 4-axis CAD/CAM</fullName>
+                <default>false</default>
+                <label>ENCY Rotary: 4-axis CAD/CAM</label>
+            </value>
+            <value>
+                <fullName>ENCY: CAD/CAM for 5-axis machining</fullName>
+                <default>false</default>
+                <label>ENCY: CAD/CAM for 5-axis machining</label>
+            </value>
+            <value>
+                <fullName>ENCY for swiss lathes programming</fullName>
+                <default>false</default>
+                <label>ENCY for swiss lathes programming</label>
+            </value>
+            <value>
+                <fullName>Cloud Kitchen Franchise</fullName>
+                <default>false</default>
+                <label>Cloud Kitchen Franchise</label>
+            </value>
+            <value>
+                <fullName>Café / QSR Franchise</fullName>
+                <default>false</default>
+                <label>Café / QSR Franchise</label>
+            </value>
+            <value>
+                <fullName>Multi-Brand Food Court Franchise</fullName>
+                <default>false</default>
+                <label>Multi-Brand Food Court Franchise</label>
+            </value>
+            <value>
+                <fullName>Single Brand Franchise</fullName>
+                <default>false</default>
+                <label>Single Brand Franchise</label>
+            </value>
+            <value>
+                <fullName>Delhi Gali</fullName>
+                <default>false</default>
+                <label>Delhi Gali</label>
+            </value>
+            <value>
+                <fullName>Chini Talkeez</fullName>
+                <default>false</default>
+                <label>Chini Talkeez</label>
+            </value>
+            <value>
+                <fullName>The Brown Burger</fullName>
+                <default>false</default>
+                <label>The Brown Burger</label>
+            </value>
+            <value>
+                <fullName>Mystic Wellness Cafe</fullName>
+                <default>false</default>
+                <label>Mystic Wellness Cafe</label>
+            </value>
+            <value>
+                <fullName>YCTFC Momos</fullName>
+                <default>false</default>
+                <label>YCTFC Momos</label>
+            </value>
+            <value>
+                <fullName>YCTFC Idli From South</fullName>
+                <default>false</default>
+                <label>YCTFC Idli From South</label>
+            </value>
+            <value>
+                <fullName>Smoky Bliss Pizzeria</fullName>
+                <default>false</default>
+                <label>Smoky Bliss Pizzeria</label>
+            </value>
+            <value>
+                <fullName>YC&apos;s Chai Samosa</fullName>
+                <default>false</default>
+                <label>YC&apos;s Chai Samosa</label>
+            </value>
+            <value>
+                <fullName>YC&apos;s Roll Nation</fullName>
+                <default>false</default>
+                <label>YC&apos;s Roll Nation</label>
+            </value>
+            <value>
+                <fullName>Bathroom</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Bathroom</label>
+            </value>
+            <value>
+                <fullName>Floor</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Floor</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

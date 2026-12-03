@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Day Plan</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Day Plans</value>
+    </caseValues>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- A day plan cannot be created for a past date. Choose today or a future date. --></errorMessage>
+        <name>Plan_Date_Not_In_Past</name>
+    </validationRules>
+</CustomObjectTranslation>

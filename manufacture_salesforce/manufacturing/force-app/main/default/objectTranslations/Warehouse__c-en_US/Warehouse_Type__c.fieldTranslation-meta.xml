@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Warehouse Type --></label>
+    <name>Warehouse_Type__c</name>
+    <picklistValues>
+        <masterLabel>Distributor Warehouse</masterLabel>
+        <translation><!-- Distributor Warehouse --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Main Warehouse</masterLabel>
+        <translation><!-- Main Warehouse --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Regional Warehouse</masterLabel>
+        <translation><!-- Regional Warehouse --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Service Center</masterLabel>
+        <translation><!-- Service Center --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

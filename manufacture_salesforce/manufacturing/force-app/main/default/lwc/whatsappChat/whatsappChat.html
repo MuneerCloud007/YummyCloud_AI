@@ -1,0 +1,70 @@
+<template>
+    <lightning-card icon-name="standard:live_chat">
+        <div slot="title" class="slds-truncate">WhatsApp Chat</div>
+        <div slot="actions" class="actions">
+            <lightning-button-icon icon-name="utility:refresh" alternative-text="Reload" title="Reload"
+                onclick={handleReload} disabled={busy}></lightning-button-icon>
+            <template lwc:if={isAgentMode}>
+                <lightning-button label="Return to bot" icon-name="utility:bot" onclick={handleReturnToBot}
+                    disabled={busy} class="slds-m-left_x-small"></lightning-button>
+            </template>
+            <template lwc:else>
+                <lightning-button variant="brand" label="Take over" icon-name="utility:user" onclick={handleTakeOver}
+                    disabled={takeOverDisabled} title={takeOverTitle} class="slds-m-left_x-small"></lightning-button>
+            </template>
+        </div>
+
+        <div class={bannerClass}>
+            <lightning-icon icon-name={bannerIcon} size="x-small" class="slds-m-right_x-small"></lightning-icon>
+            <span>{bannerText}</span>
+        </div>
+
+        <div class="layout">
+            <div class="chat">
+                <template lwc:if={error}>
+                    <div class="slds-notify slds-notify_alert slds-alert_error slds-m-around_x-small" role="alert">
+                        <span>{error}</span>
+                    </div>
+                </template>
+
+                <div class="messages" lwc:ref="messages">
+                    <template lwc:if={hasMore}>
+                        <div class="slds-text-align_center slds-m-vertical_x-small">
+                            <lightning-button variant="base" label="Load older messages" onclick={handleLoadOlder}
+                                disabled={busy}></lightning-button>
+                        </div>
+                    </template>
+                    <template lwc:if={loading}>
+                        <div class="spinner-holder"><lightning-spinner size="small" alternative-text="Loading"></lightning-spinner></div>
+                    </template>
+                    <template lwc:if={isEmpty}>
+                        <p class="empty">No WhatsApp messages yet.</p>
+                    </template>
+                    <template for:each={viewMessages} for:item="m">
+                        <div key={m.key} class={m.rowClass}>
+                            <template lwc:if={m.isSystem}>
+                                <span class="system">{m.text} · {m.time}</span>
+                            </template>
+                            <template lwc:else>
+                                <div class={m.bubbleClass}>
+                                    <div class="who">{m.who}</div>
+                                    <div class="text">{m.text}</div>
+                                    <div class="meta">{m.time}<span class="ticks">{m.ticks}</span></div>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+
+                <div class="composer">
+                    <lightning-textarea variant="label-hidden" label="Reply" placeholder={composerPlaceholder}
+                        value={draft} onchange={handleDraft} onkeydown={handleKeyDown}
+                        disabled={composerDisabled} max-length="4096"></lightning-textarea>
+                    <lightning-button variant="brand" label="Send" icon-name="utility:send" onclick={handleSend}
+                        disabled={sendDisabled} class="slds-m-left_x-small"></lightning-button>
+                </div>
+            </div>
+
+        </div>
+    </lightning-card>
+</template>

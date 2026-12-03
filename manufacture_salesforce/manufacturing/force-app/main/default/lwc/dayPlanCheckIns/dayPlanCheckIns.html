@@ -1,0 +1,125 @@
+<template>
+    <!-- Today Check-Ins sub-tab (inside Details). Tables only: the map is the Visits Map on the right. -->
+    <div class="day-plan-check-ins">
+        <div class="toolbar">
+            <div class="summary">
+                <template lwc:if={hasCheckIns}>
+                    <span class="chip"><lightning-icon icon-name="utility:checkin" size="xx-small" alternative-text=""></lightning-icon>{checkInCountLabel}</span>
+                    <span class="chip"><lightning-icon icon-name="utility:logout" size="xx-small" alternative-text=""></lightning-icon>{checkedOutLabel}</span>
+                    <span class="chip">
+                        <lightning-icon icon-name="utility:travel_and_places" size="xx-small" alternative-text=""></lightning-icon>
+                        <lightning-formatted-number value={totalKm} maximum-fraction-digits="1"></lightning-formatted-number>&nbsp;km
+                    </span>
+                    <span class="chip">
+                        <lightning-icon icon-name="utility:moneybag" size="xx-small" alternative-text=""></lightning-icon>
+                        <lightning-formatted-number value={totalExpense} format-style="currency" maximum-fraction-digits="0"></lightning-formatted-number>
+                    </span>
+                </template>
+            </div>
+            <lightning-button-icon
+                icon-name="utility:refresh"
+                variant="border-filled"
+                alternative-text="Refresh check-ins"
+                title="Refresh check-ins"
+                onclick={handleRefresh}
+            ></lightning-button-icon>
+        </div>
+
+        <template lwc:if={errorMessage}>
+            <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                <h2>{errorMessage}</h2>
+            </div>
+        </template>
+        <template lwc:elseif={loading}>
+            <div class="loading"><lightning-spinner alternative-text="Loading check-ins" size="small"></lightning-spinner></div>
+        </template>
+        <template lwc:elseif={hasCheckIns}>
+            <div class="table-pane">
+                <table class="slds-table slds-table_bordered slds-table_cell-buffer check-in-table" aria-label="Today Check-Ins">
+                    <thead>
+                        <tr class="slds-line-height_reset">
+                            <th scope="col" class="col-no"><div class="slds-truncate" title="#">#</div></th>
+                            <th scope="col"><div class="slds-truncate" title="Visited">Visited</div></th>
+                            <th scope="col"><div class="slds-truncate" title="Check-In">Check-In</div></th>
+                            <th scope="col"><div class="slds-truncate" title="Check-Out">Check-Out</div></th>
+                            <th scope="col" class="col-km"><div class="slds-truncate" title="Km">Km</div></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={rows} for:item="row">
+                            <tr key={row.checkInId}>
+                                <td class="col-no" data-label="#">
+                                    <span class="step">{row.sequence}</span>
+                                </td>
+                                <td class="col-visited" data-label="Visited">
+                                    <span class="visited">
+                                        <lightning-icon icon-name={row.icon} size="small" alternative-text={row.objectApiName}></lightning-icon>
+                                        <span class="visited-text">
+                                            <template lwc:if={row.recordUrl}>
+                                                <a
+                                                    href={row.recordUrl}
+                                                    class="name-link"
+                                                    title={row.customerName}
+                                                    data-id={row.customerId}
+                                                    data-object={row.objectApiName}
+                                                    onclick={handleNameClick}
+                                                >{row.customerName}</a>
+                                            </template>
+                                            <span class="slds-text-body_small slds-text-color_weak">{row.objectApiName}</span>
+                                        </span>
+                                    </span>
+                                </td>
+                                <td class="col-time" data-label="Check-In">
+                                    <span class="time time_in">
+                                        <lightning-formatted-date-time value={row.checkInTime} hour="2-digit" minute="2-digit"></lightning-formatted-date-time>
+                                    </span>
+                                    <template lwc:if={row.checkInUrl}>
+                                        <a href={row.checkInUrl} target="_blank" rel="noopener noreferrer" class="place" title="Open in Google Maps (new tab)">
+                                            <lightning-icon icon-name="utility:checkin" size="xx-small" alternative-text=""></lightning-icon>{row.checkInPlace}
+                                        </a>
+                                    </template>
+                                    <template lwc:else>
+                                        <span class="place slds-text-color_weak">{row.checkInPlace}</span>
+                                    </template>
+                                </td>
+                                <td class="col-time" data-label="Check-Out">
+                                    <template lwc:if={row.checkOutTime}>
+                                        <span class="time time_out">
+                                            <lightning-formatted-date-time value={row.checkOutTime} hour="2-digit" minute="2-digit"></lightning-formatted-date-time>
+                                        </span>
+                                        <template lwc:if={row.checkOutUrl}>
+                                            <a href={row.checkOutUrl} target="_blank" rel="noopener noreferrer" class="place" title="Open in Google Maps (new tab)">
+                                                <lightning-icon icon-name="utility:checkin" size="xx-small" alternative-text=""></lightning-icon>{row.checkOutPlace}
+                                            </a>
+                                        </template>
+                                        <template lwc:else>
+                                            <span class="place slds-text-color_weak">{row.checkOutPlace}</span>
+                                        </template>
+                                    </template>
+                                    <template lwc:else>
+                                        <span class="slds-text-color_weak">Not checked out yet</span>
+                                    </template>
+                                </td>
+                                <td class="col-km" data-label="Km">
+                                    <template lwc:if={row.hasKm}>
+                                        <lightning-formatted-number value={row.distanceKm} maximum-fraction-digits="1"></lightning-formatted-number>
+                                    </template>
+                                    <template lwc:else>
+                                        <span class="slds-text-color_weak">—</span>
+                                    </template>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+        </template>
+        <template lwc:else>
+            <div class="empty-state">
+                <lightning-icon icon-name="utility:checkin" size="small" class="slds-m-bottom_x-small"></lightning-icon>
+                <p>No check-ins on this day yet.</p>
+                <p class="slds-text-body_small slds-text-color_weak">Check-ins and check-outs of the assigned user on the plan date appear here.</p>
+            </div>
+        </template>
+    </div>
+</template>

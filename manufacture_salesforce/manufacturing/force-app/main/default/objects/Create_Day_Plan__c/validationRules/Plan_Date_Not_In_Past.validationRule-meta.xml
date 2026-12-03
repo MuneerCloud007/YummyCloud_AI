@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Plan_Date_Not_In_Past</fullName>
+    <active>true</active>
+    <description>Plans can be created for today or future dates only. Also blocks moving a plan to a past date or reassigning a past plan to another user.</description>
+    <errorConditionFormula>AND(
+    OR(ISNEW(), ISCHANGED(Plan_Date__c), ISCHANGED(Assigned_To__c)),
+    Plan_Date__c &lt; TODAY()
+)</errorConditionFormula>
+    <errorDisplayField>Plan_Date__c</errorDisplayField>
+    <errorMessage>A day plan cannot be created for a past date. Choose today or a future date.</errorMessage>
+</ValidationRule>

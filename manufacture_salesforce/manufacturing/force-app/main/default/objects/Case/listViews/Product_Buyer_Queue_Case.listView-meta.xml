@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Buyer_Queue_Case</fullName>
+    <filterScope>Queue</filterScope>
+    <label>Product Buyer Queue</label>
+    <queue>Product_Buyer_Queue</queue>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

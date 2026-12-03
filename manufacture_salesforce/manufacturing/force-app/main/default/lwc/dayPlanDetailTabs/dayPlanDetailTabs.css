@@ -1,0 +1,12 @@
+/* Chevron turns sideways when the section is collapsed, like the record detail sections */
+.section-chevron {
+    transition: transform 0.15s ease;
+}
+
+.slds-section:not(.slds-is-open) .section-chevron {
+    transform: rotate(-90deg);
+}
+
+.section-body {
+    padding: 0.5rem 0 0;
+}

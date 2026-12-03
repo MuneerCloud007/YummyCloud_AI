@@ -1,0 +1,100 @@
+<template>
+    <lightning-card title="Visit Timeline" icon-name="standard:visits">
+        <lightning-button-icon
+            slot="actions"
+            icon-name="utility:refresh"
+            alternative-text="Refresh visits"
+            title="Refresh"
+            onclick={load}
+        ></lightning-button-icon>
+
+        <template lwc:if={errorMessage}>
+            <p class="slds-var-p-horizontal_medium slds-var-p-bottom_small slds-text-color_error">{errorMessage}</p>
+        </template>
+
+        <template lwc:elseif={loaded}>
+            <template lwc:if={mobileButton}>
+                <section class="mobile-action" aria-label="Visit action">
+                    <lightning-button
+                        label={mobileButton.label}
+                        variant={mobileButton.variant}
+                        icon-name={mobileButton.icon}
+                        disabled={mobileButton.disabled}
+                        onclick={handleMobileAction}
+                        stretch
+                    ></lightning-button>
+                </section>
+            </template>
+
+            <section class="address" aria-label={addressTitle}>
+                <h3 class="address-title">{addressTitle}</h3>
+                <template lwc:if={hasAddress}>
+                    <lightning-formatted-address
+                        street={street}
+                        city={city}
+                        province={state}
+                        postal-code={postalCode}
+                        country={country}
+                    ></lightning-formatted-address>
+                </template>
+                <template lwc:else>
+                    <p class="address-empty">{emptyAddressMessage}</p>
+                </template>
+            </section>
+
+            <template lwc:if={hasVisits}>
+                <template for:each={groups} for:item="group">
+                    <section key={group.key} class="month-group">
+                        <h3 class="month-heading">
+                            <button
+                                type="button"
+                                class="month-toggle"
+                                data-group-key={group.key}
+                                aria-expanded={group.isExpanded}
+                                onclick={handleGroupToggle}
+                            >
+                                <lightning-icon
+                                    icon-name={group.chevronIcon}
+                                    size="xx-small"
+                                    class="slds-var-m-right_x-small"
+                                ></lightning-icon>
+                                <span>{group.label}</span>
+                            </button>
+                        </h3>
+                        <template lwc:if={group.isExpanded}>
+                            <ol class="timeline">
+                                <template for:each={group.visits} for:item="visit">
+                                    <li key={visit.id} class="timeline-item">
+                                        <div class="rail">
+                                            <span class={visit.markerClass}>
+                                                <lightning-icon icon-name={visit.iconName} size="xx-small" alternative-text={visit.status}></lightning-icon>
+                                            </span>
+                                            <span class={visit.lineClass}></span>
+                                        </div>
+                                        <article class="visit-content">
+                                            <div class="visit-heading">
+                                                <a href={visit.recordUrl} class="visit-title">Check-In</a>
+                                                <span class={visit.statusClass}>{visit.statusLabel}</span>
+                                            </div>
+                                            <p class="visit-time">{visit.checkInLabel}</p>
+                                            <p class="visit-detail">{visit.checkOutLabel}</p>
+                                        </article>
+                                    </li>
+                                </template>
+                            </ol>
+                        </template>
+                    </section>
+                </template>
+            </template>
+            <template lwc:else>
+                <div class="empty-state">
+                    <lightning-icon icon-name="standard:visits" size="small"></lightning-icon>
+                    <p>No visits recorded here yet.</p>
+                </div>
+            </template>
+        </template>
+        <template lwc:else>
+            <lightning-spinner alternative-text="Loading visits" size="small"></lightning-spinner>
+        </template>
+    </lightning-card>
+</template>

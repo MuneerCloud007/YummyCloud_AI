@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR_ChannelPartner_Required_For_ChannelSa</fullName>
+    <active>false</active>
+    <errorConditionFormula>AND(
+  RecordType.DeveloperName = &quot;Channel_Sale&quot;,
+  ISBLANK(Channel_Partner__c)
+)</errorConditionFormula>
+    <errorDisplayField>Channel_Partner__c</errorDisplayField>
+    <errorMessage>Channel Partner is required for Channel Sale opportunities.</errorMessage>
+</ValidationRule>

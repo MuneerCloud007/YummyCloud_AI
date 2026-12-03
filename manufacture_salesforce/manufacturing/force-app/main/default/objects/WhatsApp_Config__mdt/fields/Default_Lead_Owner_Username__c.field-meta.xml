@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Default_Lead_Owner_Username__c</fullName>
+    <label>Default Lead Owner Username</label>
+    <description>Username of the owner for new WhatsApp Leads.</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <type>Text</type>
+    <length>255</length>
+    <required>false</required>
+</CustomField>

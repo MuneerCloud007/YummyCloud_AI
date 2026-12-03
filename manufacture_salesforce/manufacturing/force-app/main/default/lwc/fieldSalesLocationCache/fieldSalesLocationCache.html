@@ -1,0 +1,54 @@
+<template>
+  <section class="slds-p-around_small" aria-live="polite">
+    <div class="slds-grid slds-grid_vertical-align-center slds-gutters_x-small">
+      <lightning-icon
+        icon-name="utility:location"
+        size="small"
+        alternative-text="Location"
+      ></lightning-icon>
+      <p class="slds-text-heading_small">{statusLabel}</p>
+    </div>
+
+    <template lwc:if={isWorking}>
+      <lightning-progress-bar
+        class="slds-m-top_small"
+        value="50"
+        size="small"
+      ></lightning-progress-bar>
+    </template>
+
+    <template lwc:if={hasPosition}>
+      <dl class="slds-list_horizontal slds-wrap slds-m-top_small">
+        <dt class="slds-item_label slds-truncate">Accuracy</dt>
+        <dd class="slds-item_detail">{accuracyLabel}</dd>
+        <dt class="slds-item_label slds-truncate">Measured</dt>
+        <dd class="slds-item_detail">
+          <lightning-formatted-date-time
+            value={capturedAt}
+            hour="2-digit"
+            minute="2-digit"
+            second="2-digit"
+          ></lightning-formatted-date-time>
+        </dd>
+      </dl>
+      <p class="slds-text-body_small slds-text-color_weak slds-m-top_x-small">
+        Check In and Check Out will use this cached location immediately.
+      </p>
+    </template>
+
+    <template lwc:if={errorMessage}>
+      <div
+        class="slds-notify slds-notify_alert slds-alert_warning slds-m-top_small"
+        role="status"
+      >
+        <span>{errorMessage}</span>
+      </div>
+    </template>
+
+    <lightning-button
+      class="slds-m-top_small"
+      label="Retry location"
+      onclick={handleRetry}
+    ></lightning-button>
+  </section>
+</template>

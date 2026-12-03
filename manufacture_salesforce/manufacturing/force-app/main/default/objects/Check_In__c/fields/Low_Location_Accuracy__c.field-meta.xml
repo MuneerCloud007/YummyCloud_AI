@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Low_Location_Accuracy__c</fullName>
+    <description>Checked when the check-in or check-out location was worse than ±100 m (allowed only from a laptop browser, up to ±1 km). Managers should treat the location and travel distance of these visits as approximate.</description>
+    <formula>Check_In_Accuracy_M__c &gt; 100 || Check_Out_Accuracy_M__c &gt; 100</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Low Location Accuracy</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

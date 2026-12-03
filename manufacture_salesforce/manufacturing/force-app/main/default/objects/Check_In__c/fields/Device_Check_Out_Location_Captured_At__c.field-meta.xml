@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Device_Check_Out_Location_Captured_At__c</fullName>
+    <description>Time when the device measured the GPS coordinate used for Check Out. This can be earlier than the action time when the app-wide cache is used.</description>
+    <label>Check-Out GPS Captured At</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

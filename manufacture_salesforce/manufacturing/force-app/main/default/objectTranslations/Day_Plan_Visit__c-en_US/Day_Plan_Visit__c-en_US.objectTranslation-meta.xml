@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Day Plan Visit</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Day Plan Visits</value>
+    </caseValues>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- Select either an Account or a Lead for this visit (one of them, not both). --></errorMessage>
+        <name>Account_Or_Lead_Required</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- You cannot add a visit to a day plan from a past date. --></errorMessage>
+        <name>No_Visits_On_Past_Plan</name>
+    </validationRules>
+</CustomObjectTranslation>

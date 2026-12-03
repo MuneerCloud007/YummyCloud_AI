@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <isExposed>true</isExposed>
+    <apiVersion>66.0</apiVersion>
+    <targets>
+        <target>lightning__RecordAction</target>
+        <target>lightning__RecordPage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordAction">
+            <actionType>ScreenAction</actionType>
+        </targetConfig>
+        <targetConfig targets="lightning__RecordPage">
+            <!-- isRecordPage kept for backwards-compat with existing Lightning pages.
+                 Context detection is done at runtime via DOM ancestry, not this property. -->
+            <property name="isRecordPage" type="Boolean" default="true" label="Is Record Page" />
+            <objects>
+                <object>Quote</object>
+                <object>Order</object>
+                <object>Invoice__c</object>
+            </objects>
+            <supportedFormFactors>
+                <supportedFormFactor type="Large"/>
+                <supportedFormFactor type="Small"/>
+            </supportedFormFactors>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

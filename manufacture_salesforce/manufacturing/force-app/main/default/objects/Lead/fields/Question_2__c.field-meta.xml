@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Question_2__c</fullName>
+    <label>Budget</label>
+    <description>WhatsApp bot answer: investment budget (option label, e.g. ₹5–15 Lakhs).</description>
+    <type>LongTextArea</type>
+    <length>2000</length>
+    <visibleLines>3</visibleLines>
+</CustomField>

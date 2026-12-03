@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningMessageChannel xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Notifies record-page components when a Lead or Account visit changes.</description>
+    <isExposed>true</isExposed>
+    <lightningMessageFields>
+        <description>Lead or Account whose visit timeline changed.</description>
+        <fieldName>recordId</fieldName>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <description>Lead or Account.</description>
+        <fieldName>objectApiName</fieldName>
+    </lightningMessageFields>
+    <masterLabel>Visit Update</masterLabel>
+</LightningMessageChannel>

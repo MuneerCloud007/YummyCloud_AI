@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_Visits_On_Past_Plan</fullName>
+    <active>true</active>
+    <description>New stops can only be added to today&apos;s or future plans. Existing stops on past plans can still be updated (e.g. marked Visited).</description>
+    <errorConditionFormula>AND(ISNEW(), Day_Plan__r.Plan_Date__c &lt; TODAY())</errorConditionFormula>
+    <errorMessage>You cannot add a visit to a day plan from a past date.</errorMessage>
+</ValidationRule>

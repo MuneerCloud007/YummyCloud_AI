@@ -1,0 +1,187 @@
+.loading {
+    position: relative;
+    min-height: 10rem;
+}
+
+.picker {
+    display: grid;
+    gap: 0.75rem;
+}
+
+/* Accounts | Leads switch */
+.tabs {
+    display: inline-flex;
+    width: fit-content;
+    max-width: 100%;
+    border: 1px solid var(--slds-g-color-border-2, #c9c9c9);
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.4375rem 0.875rem;
+    border: none;
+    background: var(--slds-g-color-surface-1, #fff);
+    color: var(--slds-g-color-on-surface-2, #181818);
+    font: inherit;
+    cursor: pointer;
+}
+
+.tab + .tab {
+    border-left: 1px solid var(--slds-g-color-border-2, #c9c9c9);
+}
+
+.tab:hover {
+    background: var(--slds-g-color-neutral-base-95, #f3f3f3);
+}
+
+.tab:focus-visible {
+    outline: 2px solid var(--slds-g-color-brand-base-50, #0176d3);
+    outline-offset: -2px;
+}
+
+.tab_active,
+.tab_active:hover {
+    background: var(--slds-g-color-brand-base-95, #eef4ff);
+    color: var(--slds-g-color-brand-base-50, #0176d3);
+    font-weight: 600;
+    box-shadow: inset 0 -2px 0 var(--slds-g-color-brand-base-50, #0176d3);
+}
+
+.count {
+    padding: 0 0.4375rem;
+    border-radius: 999px;
+    font-size: 0.6875rem;
+    background: var(--slds-g-color-neutral-base-95, #f3f3f3);
+    color: var(--slds-g-color-on-surface-1, #5c5c5c);
+}
+
+.tab_active .count {
+    background: var(--slds-g-color-brand-base-50, #0176d3);
+    color: #fff;
+}
+
+/* Select all */
+.select-all-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+}
+
+.check-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+input[type='checkbox'] {
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    flex: none;
+    accent-color: var(--slds-g-color-brand-base-50, #0176d3);
+    cursor: pointer;
+}
+
+/* Checkbox list */
+.list {
+    max-height: 18.75rem;
+    overflow-y: auto;
+    border: 1px solid var(--slds-g-color-border-1, #e5e5e5);
+    border-radius: 0.5rem;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.5625rem 0.75rem;
+    border-top: 1px solid var(--slds-g-color-border-1, #e5e5e5);
+    cursor: pointer;
+}
+
+.row:first-child {
+    border-top: none;
+}
+
+.row:hover {
+    background: var(--slds-g-color-neutral-base-95, #f8f9fb);
+}
+
+.row_checked,
+.row_checked:hover {
+    background: var(--slds-g-color-brand-base-95, #eef4ff);
+}
+
+.row-text {
+    display: grid;
+    min-width: 0;
+}
+
+.row-name {
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.row-detail {
+    font-size: 0.75rem;
+    color: var(--slds-g-color-on-surface-1, #5c5c5c);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.empty {
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--slds-g-color-on-surface-1, #5c5c5c);
+}
+
+.hint {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.75rem;
+    color: var(--slds-g-color-on-surface-1, #706e6b);
+}
+
+/* Footer: summary left, buttons right */
+.footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 0.75rem;
+}
+
+.summary {
+    font-size: 0.75rem;
+    color: var(--slds-g-color-on-surface-1, #5c5c5c);
+}
+
+.footer-buttons {
+    display: flex;
+    gap: 0.5rem;
+    margin-left: auto;
+}
+
+/* Phones: the window is full screen, so the list takes the free height. */
+@media (max-width: 47.9375em) {
+    .list {
+        max-height: 55vh;
+    }
+
+    .summary {
+        width: 100%;
+        text-align: left;
+    }
+}

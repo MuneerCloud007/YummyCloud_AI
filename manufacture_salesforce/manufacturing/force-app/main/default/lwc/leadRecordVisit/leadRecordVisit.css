@@ -1,0 +1,254 @@
+/*
+ * Layout adapts to the space the component gets (narrow desktop sidebar,
+ * full-width main region, or a phone) rather than to the viewport, so it
+ * uses wrapping flex rows instead of fixed column fractions.
+ */
+
+.body {
+    padding: 0 0.75rem;
+}
+
+.card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    max-width: 100%;
+}
+
+.section {
+    margin-bottom: 1rem;
+}
+
+.section-title {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.0625rem;
+    color: var(--slds-g-color-neutral-base-30, #444);
+    margin-bottom: 0.5rem;
+}
+
+/* Map */
+.map {
+    border-radius: 0.25rem;
+    overflow: hidden;
+}
+
+.empty-location {
+    padding: 0.75rem;
+    border-radius: 0.25rem;
+    background: var(--slds-g-color-neutral-base-95, #f3f3f3);
+}
+
+/* Today's activity: tiles wrap to 1, 2 or 3 per row depending on width */
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.stat {
+    flex: 1 1 7.5rem;
+    min-width: 0;
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.25rem;
+    background: var(--slds-g-color-neutral-base-95, #f3f3f3);
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: var(--slds-g-color-neutral-base-50, #747474);
+}
+
+.stat-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* Current visit: label/value rows that stack when narrow */
+.details {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--slds-g-color-border-base-1, #e5e5e5);
+    border-radius: 0.25rem;
+}
+
+.detail {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--slds-g-color-border-base-1, #e5e5e5);
+}
+
+.detail:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    color: var(--slds-g-color-neutral-base-50, #747474);
+}
+
+.detail-value {
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+/* Actions: sticky at the bottom so the button is reachable without scrolling */
+.actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    padding: 0.75rem 0;
+    background: var(--slds-g-color-neutral-base-100, #fff);
+    border-top: 1px solid var(--slds-g-color-border-base-1, #e5e5e5);
+}
+
+/* 44px minimum touch target */
+.action-button {
+    --slds-c-button-sizing-height: 2.75rem;
+    --slds-c-button-text-font-size: 1rem;
+    display: block;
+}
+
+/* Status badge in the card header */
+.status-badge {
+    display: inline-block;
+    padding: 0.125rem 0.5rem;
+    border-radius: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-in-progress {
+    background-color: #fff3d6;
+    color: #a96404;
+}
+
+.status-completed {
+    background-color: #e3f3e6;
+    color: #2e844a;
+}
+
+/* Phones: tighter padding and slightly smaller text so values fit on one line */
+@media (max-width: 30em) {
+    .body {
+        padding: 0 0.5rem;
+    }
+
+    .stat-value {
+        font-size: 1.125rem;
+    }
+
+    .detail-label,
+    .detail-value {
+        font-size: 0.875rem;
+    }
+}
+
+.unit {
+    margin-left: 0.25rem;
+}
+
+/* Phone travel button */
+.phone-travel {
+    margin-bottom: 0.75rem;
+}
+/* Approximate lead location (city / state level geocode) */
+.location-note {
+    font-size: 0.75rem;
+    color: #014486;
+    background: #eef4ff;
+    border-radius: 0.25rem;
+    padding: 0.375rem 0.5rem;
+}
+
+/* Today's route: one row per visit today, at any lead */
+.route {
+    border: 1px solid var(--slds-g-color-border-base-1, #e5e5e5);
+    border-radius: 0.25rem;
+}
+
+.route-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--slds-g-color-border-base-1, #e5e5e5);
+}
+
+.route-row:last-child {
+    border-bottom: none;
+}
+
+.route-row_this {
+    background: #eef4ff;
+    box-shadow: inset 4px 0 0 #0176d3;
+}
+
+.route-number {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: #0176d3;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.5rem;
+    text-align: center;
+}
+
+.route-row_open .route-number {
+    background: #a96404;
+}
+
+.route-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.route-lead {
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.route-meta {
+    font-size: 0.75rem;
+    color: var(--slds-g-color-neutral-base-50, #747474);
+}
+
+.this-lead {
+    margin-left: 0.375rem;
+    padding: 0 0.375rem;
+    border-radius: 1rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: #014486;
+    background: #d8e6fe;
+}
+
+.route-figures {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.route-amount {
+    font-size: 0.75rem;
+    color: var(--slds-g-color-neutral-base-50, #747474);
+}
+
+.route-meta a {
+    margin-left: 0.25rem;
+}

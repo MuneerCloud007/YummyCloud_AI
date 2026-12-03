@@ -1,0 +1,222 @@
+/* Collapsible section header, like the record detail sections */
+.section-chevron {
+    transition: transform 0.15s ease;
+}
+
+.slds-section:not(.slds-is-open) .section-chevron {
+    transform: rotate(-90deg);
+}
+
+/* Grey section bar: collapse toggle on the left, Add Visits on the right */
+.section-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-right: 0.25rem;
+    border-radius: var(--slds-g-radius-border-2, 0.25rem);
+    background: var(--slds-g-color-neutral-base-95, #f3f3f3);
+}
+
+.section-title {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+}
+
+.section-title .slds-section__title-action {
+    background: transparent;
+}
+
+.add-visits {
+    flex: none;
+}
+
+/* Inside the sub-tab: Add Visits on the right, above the table */
+.tab-toolbar {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.section-body {
+    padding: 0.5rem 0 0;
+}
+
+.loading {
+    position: relative;
+    min-height: 6rem;
+}
+
+.table-pane {
+    border: 1px solid var(--slds-g-color-border-base-1, #e5e5e5);
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+/* Table */
+.visits-table {
+    border-top: none;
+}
+
+.col-sno {
+    width: 4rem;
+}
+
+.col-type {
+    width: 7.5rem;
+}
+
+.step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--slds-g-color-neutral-base-100, #fff);
+    background: var(--slds-g-color-brand-base-50, #0176d3);
+}
+
+.type {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.col-name,
+.col-address {
+    white-space: normal;
+}
+
+.name-link {
+    font-weight: 600;
+}
+
+.address-link {
+    display: inline;
+    word-break: break-word;
+}
+
+.address-icon {
+    margin-left: 0.25rem;
+    --slds-c-icon-color-foreground-default: var(--slds-g-color-brand-base-50, #0176d3);
+}
+
+.col-status {
+    width: 8rem;
+}
+
+/* ✕ remove button (Pending visits only) */
+.col-remove {
+    width: 2.75rem;
+    text-align: center;
+}
+
+/* Status badge: Pending (orange) / Completed (green) / Skipped (grey), same colours as the map houses */
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.status_pending {
+    color: #8c4b02;
+    background: #fef1e6;
+}
+
+.status_completed {
+    color: #2e844a;
+    background: #ebf7e6;
+}
+
+.status_skipped {
+    color: #5c5c5c;
+    background: #f3f3f3;
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    border: 1px dashed var(--slds-g-color-border-base-4, #c9c9c9);
+    border-radius: 0.5rem;
+    background: var(--slds-g-color-neutral-base-95, #f3f3f3);
+}
+
+/* Narrow screens / phones: each visit as a card. */
+@media (max-width: 47.9375em) {
+    .table-pane {
+        border: none;
+    }
+
+    .visits-table thead {
+        display: none;
+    }
+
+    .visits-table,
+    .visits-table tbody {
+        display: block;
+    }
+
+    .visits-table tr {
+        display: grid;
+        grid-template-columns: 2.25rem 1fr;
+        column-gap: 0.5rem;
+        padding: 0.75rem;
+        margin-bottom: 0.5rem;
+        border: 1px solid var(--slds-g-color-border-base-1, #e5e5e5);
+        border-radius: 0.5rem;
+    }
+
+    .visits-table td {
+        display: block;
+        padding: 0;
+        border: none;
+    }
+
+    .visits-table td.col-sno {
+        grid-row: 1 / span 4;
+        width: auto;
+    }
+
+    .visits-table td.col-type {
+        width: auto;
+        font-size: 0.75rem;
+    }
+
+    .visits-table td.col-address {
+        margin-top: 0.25rem;
+    }
+
+    /* ✕ in the top-right corner of the card */
+    .visits-table tr {
+        position: relative;
+    }
+
+    .visits-table td.col-remove {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.5rem;
+        width: auto;
+    }
+
+    .visits-table td.col-name {
+        padding-right: 2rem;
+    }
+}

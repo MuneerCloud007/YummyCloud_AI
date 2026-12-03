@@ -1,0 +1,12 @@
+<!--
+    New button override of Day Plan. Overrides must be Aura, so this only
+    hosts the c-day-plan-new LWC. Lightning reuses the page when New is clicked
+    again; the pageReference change rebuilds the LWC so it always opens empty.
+-->
+<aura:component implements="lightning:actionOverride,lightning:isUrlAddressable" access="global">
+    <aura:attribute name="show" type="Boolean" default="true" />
+    <aura:handler name="change" value="{!v.pageReference}" action="{!c.reInit}" />
+    <aura:if isTrue="{!v.show}">
+        <c:dayPlanNew />
+    </aura:if>
+</aura:component>

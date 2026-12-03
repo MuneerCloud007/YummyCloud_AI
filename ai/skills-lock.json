@@ -1,0 +1,21 @@
+{
+  "skills": {
+    "ai-sdk": {
+      "commit": "52a423fb060fb6526ca0d53655c2508aa33f3564",
+      "computedHash": "59cd2dc82c5458f2819992fc3d27204ed16edfc9170870c6f8f04c44bac17772",
+      "installMode": "copy",
+      "skillPath": "skills/ai-sdk/SKILL.md",
+      "source": "vercel/ai",
+      "sourceType": "github"
+    },
+    "supabase-server": {
+      "commit": "3bc9054c0f5d185c4fc08cad89186761b7f94afb",
+      "computedHash": "9a560aef83b25cbd6aa1c4f77dcdad7c771014d7ba30f64811b81516477ead12",
+      "installMode": "copy",
+      "skillPath": "skills/supabase-server/SKILL.md",
+      "source": "supabase/server",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

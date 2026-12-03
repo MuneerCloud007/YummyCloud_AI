@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Products__c</fullName>
+    <label>Products</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Hand Knotted Carpets</fullName>
+                <default>false</default>
+                <label>Hand Knotted Carpets</label>
+            </value>
+            <value>
+                <fullName>Hand Tufted Carpets</fullName>
+                <default>false</default>
+                <label>Hand Tufted Carpets</label>
+            </value>
+            <value>
+                <fullName>Hand Woven Carpets</fullName>
+                <default>false</default>
+                <label>Hand Woven Carpets</label>
+            </value>
+            <value>
+                <fullName>Modern Carpets</fullName>
+                <default>false</default>
+                <label>Modern Carpets</label>
+            </value>
+            <value>
+                <fullName>Traditional Carpets</fullName>
+                <default>false</default>
+                <label>Traditional Carpets</label>
+            </value>
+            <value>
+                <fullName>Contemporary Carpets</fullName>
+                <default>false</default>
+                <label>Contemporary Carpets</label>
+            </value>
+            <value>
+                <fullName>Persian Carpets</fullName>
+                <default>false</default>
+                <label>Persian Carpets</label>
+            </value>
+            <value>
+                <fullName>Silk Carpets</fullName>
+                <default>false</default>
+                <label>Silk Carpets</label>
+            </value>
+            <value>
+                <fullName>Wool Carpets</fullName>
+                <default>false</default>
+                <label>Wool Carpets</label>
+            </value>
+            <value>
+                <fullName>Custom / Bespoke Carpets</fullName>
+                <default>false</default>
+                <label>Custom / Bespoke Carpets</label>
+            </value>
+            <value>
+                <fullName>Bare Shell / Custom Office Space</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Bare Shell / Custom Office Space</label>
+            </value>
+            <value>
+                <fullName>Co-working / Dedicated Desks</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Co-working / Dedicated Desks</label>
+            </value>
+            <value>
+                <fullName>Custom Built-to-Suit Campus</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Custom Built-to-Suit Campus</label>
+            </value>
+            <value>
+                <fullName>Event &amp; Celebration Spaces</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Event &amp; Celebration Spaces</label>
+            </value>
+            <value>
+                <fullName>Film &amp; Ad Shoot Venue</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Film &amp; Ad Shoot Venue</label>
+            </value>
+            <value>
+                <fullName>Full Office Floor Lease</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Full Office Floor Lease</label>
+            </value>
+            <value>
+                <fullName>Managed Workspace (Serenia)</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Managed Workspace (Serenia)</label>
+            </value>
+            <value>
+                <fullName>Meeting &amp; Board Rooms</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Meeting &amp; Board Rooms</label>
+            </value>
+            <value>
+                <fullName>Ready-to-Move Office Space</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Ready-to-Move Office Space</label>
+            </value>
+            <value>
+                <fullName>Showroom &amp; Studio Space</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Showroom &amp; Studio Space</label>
+            </value>
+            <value>
+                <fullName>Training &amp; Seminar Halls</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Training &amp; Seminar Halls</label>
+            </value>
+            <value>
+                <fullName>Virtual Office Space</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Virtual Office Space</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

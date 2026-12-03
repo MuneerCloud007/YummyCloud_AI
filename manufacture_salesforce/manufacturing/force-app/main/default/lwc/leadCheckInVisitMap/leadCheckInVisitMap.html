@@ -1,0 +1,63 @@
+<template>
+    <lightning-card title="Check-in / Check-out Location" icon-name="standard:location">
+        <div slot="actions" class="header-badges">
+            <!-- Hidden for now (the lead address is not drawn): "N m from address" / "Lead location approximate" badge.
+            <template lwc:if={arrivalLabel}>
+                <span class={arrivalClass}>{arrivalLabel}</span>
+            </template>
+            -->
+            <template lwc:if={hasGap}>
+                <span class={gapClass} title={gapTitle}>{gapLabel}</span>
+            </template>
+        </div>
+
+        <div class="slds-p-horizontal_small">
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </template>
+
+            <template lwc:if={errorMessage}>
+                <p class="slds-text-color_error">{errorMessage}</p>
+            </template>
+
+            <template lwc:if={hasMarkers}>
+                <c-field-sales-leaflet-map stops={mapStops} locations={mapLocations} height="18rem" onmarkerclick={handleMarkerClick}></c-field-sales-leaflet-map>
+
+                <ul class="points">
+                    <template for:each={points} for:item="p">
+                        <li key={p.value} class={p.rowClass} data-value={p.value} onclick={handlePointClick}>
+                            <span class={p.dotClass}></span>
+                            <div class="point-body">
+                                <p class="point-title">
+                                    {p.label}
+                                    <span class="point-time">{p.timeLabel}</span>
+                                </p>
+                                <p class="point-address">{p.address}</p>
+                                <template lwc:if={p.quality}>
+                                    <p class="point-quality">{p.quality}</p>
+                                </template>
+                            </div>
+                            <a href={p.mapUrl} target="_blank" class="point-link" title="Open in Google Maps" onclick={stopPropagation}>
+                                <lightning-icon icon-name="utility:new_window" size="xx-small" alternative-text="Open in Google Maps"></lightning-icon>
+                            </a>
+                        </li>
+                    </template>
+                </ul>
+
+                <!-- Hidden for now (the lead address is not drawn on the map).
+                <template lwc:if={noLeadLocation}>
+                    <p class="slds-text-color_weak slds-m-top_x-small">
+                        The lead's address was not found on the map when this visit was made. The visit's own locations are shown.
+                    </p>
+                </template>
+                -->
+                <template lwc:if={notCheckedOut}>
+                    <p class="slds-text-color_weak slds-m-top_x-small">Not checked out yet. The check-in location is shown.</p>
+                </template>
+            </template>
+            <template lwc:elseif={record}>
+                <p class="slds-text-color_weak">No GPS location was recorded for this visit.</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

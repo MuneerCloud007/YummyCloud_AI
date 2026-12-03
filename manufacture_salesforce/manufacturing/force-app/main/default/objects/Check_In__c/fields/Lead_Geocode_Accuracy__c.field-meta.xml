@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lead_Geocode_Accuracy__c</fullName>
+    <description>Salesforce geocode accuracy of the lead address at Check In (Address, Street, Zip, City, State...). City / State level means the lead location on the map is approximate.</description>
+    <externalId>false</externalId>
+    <label>Lead Location Accuracy</label>
+    <length>40</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

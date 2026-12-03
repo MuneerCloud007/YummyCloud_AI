@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <isExposed>false</isExposed>
+    <description>Add Visits window of the Day Plan record page: tick Accounts / Leads not in the plan yet and add them as visits.</description>
+</LightningComponentBundle>

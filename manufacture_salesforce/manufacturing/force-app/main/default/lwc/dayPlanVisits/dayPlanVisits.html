@@ -1,0 +1,147 @@
+<template>
+    <!-- Same look as the Information / System Information sections above it.
+         Inside the "Today's Visits (n)" sub-tab (hideHeader) only the Add Visits button is shown. -->
+    <div class={sectionClass}>
+        <template lwc:if={hideHeader}>
+            <div class="tab-toolbar">
+                <lightning-button
+                    class="add-visits"
+                    label="Add Visits"
+                    icon-name="utility:add"
+                    title={addVisitsTitle}
+                    disabled={addVisitsDisabled}
+                    onclick={openAddVisits}
+                ></lightning-button>
+            </div>
+        </template>
+        <template lwc:else>
+            <div class="section-head">
+                <h3 class="slds-section__title section-title">
+                    <button
+                        type="button"
+                        class="slds-button slds-section__title-action"
+                        aria-controls="visits-section-content"
+                        aria-expanded={expandedText}
+                        onclick={toggleSection}
+                    >
+                        <lightning-icon
+                            icon-name="utility:switch"
+                            size="x-small"
+                            class="slds-section__title-action-icon slds-button__icon_left section-chevron"
+                            alternative-text=""
+                        ></lightning-icon>
+                        <span class="slds-truncate" title="Today's Visits">Today&apos;s Visits ({visitCount})</span>
+                    </button>
+                </h3>
+                <lightning-button
+                    class="add-visits"
+                    label="Add Visits"
+                    icon-name="utility:add"
+                    title={addVisitsTitle}
+                    disabled={addVisitsDisabled}
+                    onclick={openAddVisits}
+                ></lightning-button>
+            </div>
+        </template>
+
+        <div class="slds-section__content section-body" id="visits-section-content" hidden={isCollapsed}>
+            <template lwc:if={errorMessage}>
+                <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                    <h2>{errorMessage}</h2>
+                </div>
+            </template>
+            <template lwc:elseif={loading}>
+                <div class="loading"><lightning-spinner alternative-text="Loading visits" size="small"></lightning-spinner></div>
+            </template>
+            <template lwc:elseif={hasVisits}>
+                <div class="layout">
+                    <!-- Visits table (the map is the Visits Map card in the page sidebar) -->
+                    <div class="table-pane">
+                        <table class="slds-table slds-table_bordered slds-table_cell-buffer visits-table" aria-label="Today's Visits">
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <th scope="col" class="col-sno"><div class="slds-truncate" title="S.No">S.No</div></th>
+                                    <th scope="col" class="col-type"><div class="slds-truncate" title="Type">Type</div></th>
+                                    <th scope="col"><div class="slds-truncate" title="Name">Name</div></th>
+                                    <th scope="col"><div class="slds-truncate" title="Address">Address</div></th>
+                                    <th scope="col" class="col-status"><div class="slds-truncate" title="Status">Status</div></th>
+                                    <th scope="col" class="col-remove"><span class="slds-assistive-text">Remove</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={rows} for:item="row">
+                                    <tr key={row.visitId} class={row.rowClass}>
+                                        <td class="col-sno" data-label="S.No">
+                                            <span class="step">{row.serialNumber}</span>
+                                        </td>
+                                        <td class="col-type" data-label="Type">
+                                            <span class="type">
+                                                <lightning-icon icon-name={row.icon} size="x-small" alternative-text={row.objectApiName}></lightning-icon>
+                                                <span>{row.objectApiName}</span>
+                                            </span>
+                                        </td>
+                                        <td class="col-name" data-label="Name">
+                                            <a
+                                                href={row.recordUrl}
+                                                class="name-link"
+                                                title={row.name}
+                                                data-id={row.recordId}
+                                                data-object={row.objectApiName}
+                                                onclick={handleNameClick}
+                                            >{row.name}</a>
+                                            <template lwc:if={row.detail}>
+                                                <div class="slds-text-body_small slds-text-color_weak slds-truncate">{row.detail}</div>
+                                            </template>
+                                        </td>
+                                        <td class="col-address" data-label="Address">
+                                            <template lwc:if={row.mapsUrl}>
+                                                <a
+                                                    href={row.mapsUrl}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    class="address-link"
+                                                    title="Open in Google Maps (new tab)"
+                                                >
+                                                    <span>{row.addressLabel}</span>
+                                                    <lightning-icon icon-name="utility:new_window" size="xx-small" class="address-icon"></lightning-icon>
+                                                </a>
+                                            </template>
+                                            <template lwc:else>
+                                                <span class="slds-text-color_weak">No address</span>
+                                            </template>
+                                        </td>
+                                        <td class="col-status" data-label="Status">
+                                            <span class={row.statusClass} title={row.statusTitle}>{row.statusLabel}</span>
+                                        </td>
+                                        <!-- ✕ only on Pending visits of a today / future plan -->
+                                        <td class="col-remove">
+                                            <template lwc:if={row.canRemove}>
+                                                <lightning-button-icon
+                                                    icon-name="utility:close"
+                                                    variant="bare"
+                                                    size="small"
+                                                    alternative-text={row.removeTitle}
+                                                    title={row.removeTitle}
+                                                    data-id={row.visitId}
+                                                    onclick={handleRemoveClick}
+                                                ></lightning-button-icon>
+                                            </template>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </template>
+            <template lwc:else>
+                <div class="empty-state">
+                    <lightning-icon icon-name="utility:location" size="small" class="slds-m-bottom_x-small"></lightning-icon>
+                    <p>No visits in this plan yet.</p>
+                    <p class="slds-text-body_small slds-text-color_weak">Click Add Visits to add Accounts or Leads.</p>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

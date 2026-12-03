@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Visit_Address__c</fullName>
+    <description>Live address of the stop. Account: the Billing Address. Lead: the lead address.</description>
+    <externalId>false</externalId>
+    <formula>IF(
+    NOT(ISBLANK(Account__c)),
+    Account__r.BillingStreet &amp; &quot;, &quot; &amp; Account__r.BillingCity &amp; &quot;, &quot; &amp; Account__r.BillingState &amp; &quot; &quot; &amp; Account__r.BillingPostalCode &amp; &quot;, &quot; &amp; Account__r.BillingCountry,
+    Lead__r.Street &amp; &quot;, &quot; &amp; Lead__r.City &amp; &quot;, &quot; &amp; Lead__r.State &amp; &quot; &quot; &amp; Lead__r.PostalCode &amp; &quot;, &quot; &amp; Lead__r.Country
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Visit Address</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

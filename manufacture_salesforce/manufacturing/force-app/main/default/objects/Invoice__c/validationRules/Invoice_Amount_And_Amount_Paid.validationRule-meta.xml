@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Invoice_Amount_And_Amount_Paid</fullName>
+    <active>true</active>
+    <errorConditionFormula>Invoice_Amount__c &lt;  Amount_Paid__c</errorConditionFormula>
+    <errorMessage>Amount Paid cannot be greater than the Invoice Amount.</errorMessage>
+</ValidationRule>

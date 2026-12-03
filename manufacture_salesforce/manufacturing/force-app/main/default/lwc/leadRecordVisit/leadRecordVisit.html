@@ -1,0 +1,159 @@
+<template>
+    <lightning-card icon-name="standard:visits">
+        <h2 slot="title" class="card-title slds-truncate" title={cardTitle}>{cardTitle}</h2>
+        <template lwc:if={visit}>
+            <span slot="actions" class={statusBadgeClass}>{visit.status}</span>
+        </template>
+
+        <div class="body slds-is-relative">
+            <template lwc:if={isBusy}>
+                <lightning-spinner alternative-text={busyText} size="small"></lightning-spinner>
+            </template>
+
+            <template lwc:if={errorMessage}>
+                <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_small" role="alert">
+                    <span>{errorMessage}</span>
+                </div>
+            </template>
+
+            <template lwc:if={context}>
+                <!-- Phone only: the single check-in button (desktop has it in the page header) -->
+                <template lwc:if={phoneButton}>
+                    <div class="phone-travel">
+                        <lightning-button
+                            class="action-button"
+                            label={phoneButton.label}
+                            variant={phoneButton.variant}
+                            icon-name={phoneButton.icon}
+                            onclick={handlePhoneButton}
+                            disabled={isBusy}
+                            stretch
+                        ></lightning-button>
+                    </div>
+                </template>
+
+                <template lwc:if={showNoLocation}>
+                    <div class="slds-notify slds-notify_alert slds-alert_warning slds-m-bottom_small" role="status">
+                        <span>{noLocationMessage}</span>
+                    </div>
+                </template>
+
+                <template lwc:if={locationNote}>
+                    <p class="location-note slds-m-bottom_small">
+                        <lightning-icon icon-name="utility:location" size="xx-small" class="slds-m-right_xx-small"></lightning-icon>
+                        {locationNote}
+                    </p>
+                </template>
+
+                <template lwc:if={isVisitElsewhere}>
+                    <div class="slds-notify slds-notify_alert slds-alert_warning slds-m-bottom_small" role="status">
+                        <span>You are checked in at {visit.leadName}. Check out there before checking in here.</span>
+                    </div>
+                </template>
+
+                <!-- Today's activity: the salesperson's whole day, across all leads -->
+                <section class="section">
+                    <div class="stats">
+                        <div class="stat">
+                            <p class="stat-label">Visits Today</p>
+                            <p class="stat-value">{summary.visitsToday}</p>
+                        </div>
+                        <div class="stat">
+                            <p class="stat-label">Distance Today</p>
+                            <p class="stat-value">
+                                <lightning-formatted-number
+                                    value={summary.distanceKm}
+                                    minimum-fraction-digits="2"
+                                    maximum-fraction-digits="2"
+                                ></lightning-formatted-number>
+                                <span class="unit">km</span>
+                            </p>
+                        </div>
+                        <div class="stat">
+                            <p class="stat-label">Travel Expense Today</p>
+                            <p class="stat-value">
+                                <lightning-formatted-number value={summary.expense} format-style="currency" currency-code="INR"></lightning-formatted-number>
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Today's route: every visit today, in order; the day's totals above are their sum -->
+                <template lwc:if={hasRoute}>
+                    <section class="section">
+                        <h3 class="section-title">Today's Route</h3>
+                        <ol class="route">
+                            <template for:each={routeRows} for:item="row">
+                                <li key={row.checkInId} class={row.rowClass}>
+                                    <span class="route-number">{row.sequence}</span>
+                                    <div class="route-body">
+                                        <p class="route-lead">
+                                            <a href={row.leadUrl} title={row.leadName}>{row.leadName}</a>
+                                            <template lwc:if={row.isThisLead}>
+                                                <span class="this-lead">this lead</span>
+                                            </template>
+                                        </p>
+                                        <p class="route-meta">
+                                            {row.timeLabel} ·
+                                            <a href={row.visitUrl}>{row.checkInName}</a>
+                                        </p>
+                                    </div>
+                                    <div class="route-figures">
+                                        <span>{row.kmLabel}</span>
+                                        <span class="route-amount">{row.amountLabel}</span>
+                                    </div>
+                                </li>
+                            </template>
+                        </ol>
+                    </section>
+                </template>
+
+                <!-- Current visit -->
+                <template lwc:if={visit}>
+                    <section class="section">
+                        <h3 class="section-title">Current Visit</h3>
+                        <div class="details">
+                            <template lwc:if={isVisitElsewhere}>
+                                <div class="detail">
+                                    <span class="detail-label">Lead</span>
+                                    <span class="detail-value">{visit.leadName}</span>
+                                </div>
+                            </template>
+                            <div class="detail">
+                                <span class="detail-label">Check-in</span>
+                                <span class="detail-value">
+                                    <lightning-formatted-date-time value={visit.checkInTime} hour="2-digit" minute="2-digit"></lightning-formatted-date-time>
+                                </span>
+                            </div>
+                            <div class="detail">
+                                <span class="detail-label">Check-in Place</span>
+                                <span class="detail-value">{checkInPlace}</span>
+                            </div>
+                            <div class="detail">
+                                <span class="detail-label">From Lead Address</span>
+                                <span class="detail-value">{fromLeadLabel}</span>
+                            </div>
+                            <div class="detail">
+                                <span class="detail-label">Distance Travelled</span>
+                                <span class="detail-value">
+                                    <lightning-formatted-number
+                                        value={visit.distanceKm}
+                                        minimum-fraction-digits="2"
+                                        maximum-fraction-digits="2"
+                                    ></lightning-formatted-number>
+                                    <span class="unit">km</span>
+                                </span>
+                            </div>
+                            <div class="detail">
+                                <span class="detail-label">Expenses</span>
+                                <span class="detail-value">
+                                    <lightning-formatted-number value={visit.expense} format-style="currency" currency-code="INR"></lightning-formatted-number>
+                                </span>
+                            </div>
+                        </div>
+                    </section>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

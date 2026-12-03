@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Interested_Product_Family__c</fullName>
+    <label>Interested Product Family</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Solar Panels</fullName>
+                <default>false</default>
+                <label>Solar Panels</label>
+            </value>
+            <value>
+                <fullName>Wind Turbines</fullName>
+                <default>false</default>
+                <label>Wind Turbines</label>
+            </value>
+            <value>
+                <fullName>Wind Generators</fullName>
+                <default>false</default>
+                <label>Wind Generators</label>
+            </value>
+            <value>
+                <fullName>Batteries &amp; Storage</fullName>
+                <default>false</default>
+                <label>Batteries &amp; Storage</label>
+            </value>
+            <value>
+                <fullName>Inverters &amp; Controllers</fullName>
+                <default>false</default>
+                <label>Inverters &amp; Controllers</label>
+            </value>
+            <value>
+                <fullName>Fasteners</fullName>
+                <default>false</default>
+                <label>Fasteners</label>
+            </value>
+            <value>
+                <fullName>Electrical Components</fullName>
+                <default>false</default>
+                <label>Electrical Components</label>
+            </value>
+            <value>
+                <fullName>Packaging</fullName>
+                <default>false</default>
+                <label>Packaging</label>
+            </value>
+            <value>
+                <fullName>Auto Parts</fullName>
+                <default>false</default>
+                <label>Auto Parts</label>
+            </value>
+            <value>
+                <fullName>Industrial Pumps</fullName>
+                <default>false</default>
+                <label>Industrial Pumps</label>
+            </value>
+            <value>
+                <fullName>Bearings</fullName>
+                <default>false</default>
+                <label>Bearings</label>
+            </value>
+            <value>
+                <fullName>Cables</fullName>
+                <default>false</default>
+                <label>Cables</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

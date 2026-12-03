@@ -1,0 +1,39 @@
+<template>
+    <!-- Kept in the DOM (hidden when empty) so the Leaflet map instance survives re-renders. -->
+    <div class={mapHostClass} style={mapHostStyle} lwc:dom="manual"></div>
+    <template lwc:if={mapError}>
+        <p class="slds-text-color_error slds-m-top_x-small">{mapError}</p>
+    </template>
+    <template lwc:if={hasMarkers}>
+        <div class="legend">
+            <template lwc:if={hasVisitMarkers}>
+                <span class="legend-item"><span class="legend-in">1</span>Check-in</span>
+                <span class="legend-item"><span class="legend-out">1</span>Check-out</span>
+                <!-- Hidden for now: legend entry for the green line (the line itself is still drawn).
+                <span class="legend-item"><span class="legend-line legend-line_solid"></span>Check-in → check-out</span>
+                -->
+                <!-- Hidden for now: "To next visit" (dashed grey line).
+                <template lwc:if={showTravelLegend}>
+                    <span class="legend-item"><span class="legend-line legend-line_dashed"></span>To next visit</span>
+                </template>
+                -->
+            </template>
+            <!-- Hidden for now: legend entry for the lead address (the house marker itself is still drawn).
+            <template lwc:if={hasAddressMarkers}>
+                <span class="legend-item"><span class="legend-address legend-address_other"></span>Lead address</span>
+            </template>
+            -->
+            <!-- Hidden for now: approximate area and dotted address lines.
+            <template lwc:if={hasAddressMarkers}>
+                <template lwc:if={hasApproximateAddress}>
+                    <span class="legend-item"><span class="legend-area"></span>Approximate lead area</span>
+                </template>
+                <template lwc:if={hasVisitMarkers}>
+                    <span class="legend-item"><span class="legend-line legend-line_to-address"></span>Check-in → address</span>
+                    <span class="legend-item"><span class="legend-line legend-line_from-address"></span>Check-out → address</span>
+                </template>
+            </template>
+            -->
+        </div>
+    </template>
+</template>

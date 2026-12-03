@@ -1,0 +1,24 @@
+{
+  "name": "yummycloud-ai",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --hot src/index.ts",
+    "start": "bun run src/index.ts",
+    "cli": "bun run src/cli/cli.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/azure": "^4.0.136",
+    "@supabase/server": "^1.10.0",
+    "@supabase/supabase-js": "^2.120.0",
+    "@vercel/functions": "^3.12.1",
+    "ai": "^7.0.188",
+    "hono": "^4.13.23",
+    "mem0ai": "^3.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.0.2"
+  },
+  "trustedDependencies": []
+}

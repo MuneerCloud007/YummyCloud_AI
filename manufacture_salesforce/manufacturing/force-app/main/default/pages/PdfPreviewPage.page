@@ -1,0 +1,44 @@
+<apex:page showHeader="false" sidebar="false" standardStylesheets="false" applyHtmlTag="false" docType="html-5.0">
+<html>
+<head>
+    <meta charset="UTF-8"/>
+    <style>
+        html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #f3f2f2; }
+        #statusMsg { display: flex; align-items: center; justify-content: center; height: 100%; font-family: 'Salesforce Sans', sans-serif; font-size: 14px; color: #706e6b; }
+        #pdfEmbed { display: none; width: 100%; height: 100%; border: none; }
+    </style>
+</head>
+<body>
+    <div id="statusMsg">Loading PDF preview...</div>
+    <embed id="pdfEmbed" type="application/pdf" />
+
+    <script>
+        // Signal the parent LWC that this iframe is ready to receive PDF data
+        window.parent.postMessage({ type: 'PDF_VIEWER_READY' }, '*');
+
+        window.addEventListener('message', function(event) {
+            var data = event.data;
+            if (!data || data.type !== 'PDF_BASE64') return;
+
+            try {
+                var b64 = data.base64;
+                var byteChars = atob(b64);
+                var bytes = new Uint8Array(byteChars.length);
+                for (var i = 0; i < byteChars.length; i++) {
+                    bytes[i] = byteChars.charCodeAt(i);
+                }
+                var blob = new Blob([bytes], { type: 'application/pdf' });
+                var blobUrl = URL.createObjectURL(blob);
+
+                var embed = document.getElementById('pdfEmbed');
+                embed.src = blobUrl + '#toolbar=0';
+                embed.style.display = 'block';
+                document.getElementById('statusMsg').style.display = 'none';
+            } catch (e) {
+                document.getElementById('statusMsg').textContent = 'Error rendering PDF: ' + e.message;
+            }
+        });
+    </script>
+</body>
+</html>
+</apex:page>

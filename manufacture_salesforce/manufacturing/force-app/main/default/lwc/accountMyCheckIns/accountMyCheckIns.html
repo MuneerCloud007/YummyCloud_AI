@@ -1,0 +1,30 @@
+<template>
+    <lightning-card title="My Check-Ins" icon-name="custom:custom55">
+        <lightning-button-icon
+            slot="actions"
+            icon-name="utility:refresh"
+            alternative-text="Refresh"
+            title="Refresh"
+            onclick={load}
+        ></lightning-button-icon>
+        <template lwc:if={errorMessage}>
+            <p class="slds-var-p-horizontal_medium slds-text-color_error">{errorMessage}</p>
+        </template>
+        <template lwc:elseif={hasRows}>
+            <div class="slds-var-p-horizontal_small slds-var-p-bottom_small">
+                <lightning-datatable
+                    key-field="id"
+                    data={rows}
+                    columns={columns}
+                    hide-checkbox-column
+                    column-widths-mode="auto"
+                ></lightning-datatable>
+            </div>
+        </template>
+        <template lwc:else>
+            <p class="slds-var-p-horizontal_medium slds-var-p-bottom_medium slds-text-color_weak">
+                You have no check-ins at this account yet.
+            </p>
+        </template>
+    </lightning-card>
+</template>

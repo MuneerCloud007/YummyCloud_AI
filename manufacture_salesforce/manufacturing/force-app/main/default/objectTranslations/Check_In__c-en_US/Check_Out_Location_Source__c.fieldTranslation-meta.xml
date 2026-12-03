@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Check Out Location Source --></label>
+    <name>Check_Out_Location_Source__c</name>
+    <picklistValues>
+        <masterLabel>Browser</masterLabel>
+        <translation><!-- Browser --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mobile GPS</masterLabel>
+        <translation><!-- Mobile GPS --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

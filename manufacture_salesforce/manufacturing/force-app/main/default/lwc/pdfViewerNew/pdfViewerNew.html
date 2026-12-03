@@ -1,0 +1,11 @@
+<template>
+<template if:true={isLoading}>
+    <div class="spinner-container">
+        <lightning-spinner alternative-text="Loading"></lightning-spinner>
+    </div>
+        <p class="message">Generating document, please wait...</p>
+</template>
+    <template if:true={errorMessage}>
+        <p>{errorMessage}</p>
+    </template>
+</template>

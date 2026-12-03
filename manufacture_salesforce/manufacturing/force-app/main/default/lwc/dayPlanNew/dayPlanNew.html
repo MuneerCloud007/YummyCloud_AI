@@ -1,0 +1,235 @@
+<template>
+    <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="day-plan-new-heading" class={modalClass}>
+        <div class="slds-modal__container">
+            <div class="slds-modal__header modal-header">
+                <div class="header-row">
+                    <lightning-icon icon-name="standard:event" size="medium" alternative-text="Day Plan" class="header-icon"></lightning-icon>
+                    <div class="header-text">
+                        <h1 id="day-plan-new-heading" class="slds-modal__title slds-hyphenate">New Day Plan</h1>
+                        <p class="slds-text-body_small slds-text-color_weak">Plan the route a user will travel on one day.</p>
+                    </div>
+                    <!-- Close button inside the header (dark icon): the standard white one outside the
+                         header was invisible on the white header of the org's theme. -->
+                    <lightning-button-icon
+                        class="header-close"
+                        icon-name="utility:close"
+                        variant="bare"
+                        size="large"
+                        alternative-text="Cancel"
+                        title="Cancel"
+                        onclick={handleCancel}
+                    ></lightning-button-icon>
+                </div>
+                <div class="summary-bar">
+                    <span class="summary-chip">
+                        <lightning-icon icon-name="utility:event" size="xx-small" class="slds-m-right_xx-small"></lightning-icon>
+                        {planDateLabel}
+                    </span>
+                    <span class="summary-chip">
+                        <lightning-icon icon-name="utility:location" size="xx-small" class="slds-m-right_xx-small"></lightning-icon>
+                        {visitCountLabel}
+                    </span>
+                    <span class="summary-chip summary-chip_status">Pending</span>
+                </div>
+            </div>
+
+            <div class="slds-modal__content modal-body">
+                <template lwc:if={saving}>
+                    <lightning-spinner alternative-text="Saving" size="medium"></lightning-spinner>
+                </template>
+                <template lwc:if={errorMessage}>
+                    <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_small error-alert" role="alert">
+                        <lightning-icon icon-name="utility:error" size="x-small" variant="inverse" class="slds-m-right_x-small"></lightning-icon>
+                        <h2>{errorMessage}</h2>
+                    </div>
+                </template>
+
+                <p class="slds-text-align_right slds-text-body_small slds-m-bottom_x-small">
+                    <abbr class="slds-required" title="required">*</abbr> = Required Information
+                </p>
+
+                <!-- Information -->
+                <h3 class="slds-section__title slds-theme_shade section-title">Information</h3>
+                <div class="slds-grid slds-wrap slds-gutters_small slds-p-horizontal_x-small">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_small">
+                        <lightning-input
+                            type="date"
+                            label="Plan Date"
+                            required
+                            value={planDate}
+                            min={today}
+                            message-when-range-underflow="A day plan cannot be created for a past date."
+                            onchange={handleDateChange}
+                        ></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_small">
+                        <lightning-record-picker
+                            label="Assigned To"
+                            object-api-name="User"
+                            placeholder="Search Users..."
+                            value={assignedToId}
+                            filter={userFilter}
+                            field-level-help="The user who will travel this plan. Leave blank to assign it to yourself."
+                            onchange={handleAssignedToChange}
+                        ></lightning-record-picker>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_small">
+                        <!-- A new plan is always Pending; shown for information only. -->
+                        <lightning-combobox
+                            label="Status"
+                            value="Pending"
+                            options={statusOptions}
+                            disabled
+                        ></lightning-combobox>
+                    </div>
+                </div>
+
+                <!-- Today's Visits -->
+                <h3 class="slds-section__title slds-theme_shade section-title slds-m-top_small">Plan</h3>
+                <div class="slds-p-horizontal_x-small">
+                    <div class="visits-label">
+                        <label class="slds-form-element__label">
+                            <abbr class="slds-required" title="required">*</abbr>Today&apos;s Visits
+                        </label>
+                        <lightning-badge label={visitCountLabel} class="visit-count"></lightning-badge>
+                    </div>
+
+                    <!-- Object switcher (Lightning Design System object-switcher pattern) + standard record search -->
+                    <div class="lookup-group">
+                        <!-- No slds-dropdown-trigger classes: their hide/fade rules made the menu flicker; menuOpen alone controls it. -->
+                        <div class="object-switcher">
+                            <button
+                                class="switcher-button"
+                                title={switcherTitle}
+                                aria-haspopup="listbox"
+                                aria-expanded={menuExpanded}
+                                onclick={toggleMenu}
+                                onblur={handleSwitcherBlur}
+                            >
+                                <lightning-icon icon-name={currentObject.icon} size="x-small" alternative-text={currentObject.label}></lightning-icon>
+                                <lightning-icon icon-name="utility:down" size="xx-small" class="switcher-caret"></lightning-icon>
+                            </button>
+                            <template lwc:if={menuOpen}>
+                                <div class="slds-dropdown slds-dropdown_left slds-dropdown_x-small switcher-dropdown" role="listbox">
+                                    <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                                        <template for:each={objectOptionRows} for:item="option">
+                                            <li key={option.apiName} class="slds-listbox__item" role="presentation">
+                                                <div
+                                                    class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small"
+                                                    role="option"
+                                                    aria-selected={option.ariaSelected}
+                                                    data-object={option.apiName}
+                                                    onmousedown={handleObjectSelect}
+                                                >
+                                                    <span class="slds-media__figure slds-listbox__option-icon">
+                                                        <template lwc:if={option.selected}>
+                                                            <lightning-icon icon-name="utility:check" size="x-small"></lightning-icon>
+                                                        </template>
+                                                    </span>
+                                                    <span class="slds-media__figure">
+                                                        <lightning-icon icon-name={option.icon} size="x-small"></lightning-icon>
+                                                    </span>
+                                                    <span class="slds-media__body slds-truncate">{option.label}</span>
+                                                </div>
+                                            </li>
+                                        </template>
+                                    </ul>
+                                </div>
+                            </template>
+                        </div>
+                        <div class="picker">
+                            <!-- Keyed on pickerKey: a fresh, empty picker after every pick or object switch. -->
+                            <template for:each={pickerKeys} for:item="pickerKey">
+                                <div key={pickerKey}>
+                                    <template lwc:if={isAccount}>
+                                        <lightning-record-picker
+                                            label="Search Accounts"
+                                            variant="label-hidden"
+                                            object-api-name="Account"
+                                            placeholder="Search Accounts..."
+                                            display-info={accountDisplayInfo}
+                                            onchange={handleVisitPicked}
+                                        ></lightning-record-picker>
+                                    </template>
+                                    <template lwc:else>
+                                        <lightning-record-picker
+                                            label="Search Leads"
+                                            variant="label-hidden"
+                                            object-api-name="Lead"
+                                            placeholder="Search Leads..."
+                                            filter={leadFilter}
+                                            display-info={leadDisplayInfo}
+                                            onchange={handleVisitPicked}
+                                        ></lightning-record-picker>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                    <div class="slds-form-element__help slds-text-color_weak">
+                        Use the icon to switch between Accounts and Leads. Visits follow the order below.
+                    </div>
+
+                    <template lwc:if={hasVisits}>
+                        <ol class="visit-list slds-m-top_small">
+                            <template for:each={visitRows} for:item="visit">
+                                <li key={visit.recordId} class="visit-row">
+                                    <span class="visit-step">{visit.number}</span>
+                                    <lightning-icon icon-name={visit.icon} size="small" alternative-text={visit.objectApiName}></lightning-icon>
+                                    <div class="visit-text">
+                                        <div class="visit-name slds-truncate" title={visit.name}>{visit.name}</div>
+                                        <div class="slds-text-body_small slds-text-color_weak slds-truncate">
+                                            {visit.objectApiName}<template lwc:if={visit.detail}> · {visit.detail}</template>
+                                        </div>
+                                    </div>
+                                    <div class="visit-actions">
+                                        <lightning-button-icon
+                                            icon-name="utility:arrowup"
+                                            variant="bare"
+                                            alternative-text="Move up"
+                                            title="Move up"
+                                            disabled={visit.isFirst}
+                                            data-index={visit.index}
+                                            onclick={handleMoveUp}
+                                        ></lightning-button-icon>
+                                        <lightning-button-icon
+                                            icon-name="utility:arrowdown"
+                                            variant="bare"
+                                            alternative-text="Move down"
+                                            title="Move down"
+                                            disabled={visit.isLast}
+                                            data-index={visit.index}
+                                            onclick={handleMoveDown}
+                                        ></lightning-button-icon>
+                                        <lightning-button-icon
+                                            icon-name="utility:close"
+                                            variant="bare"
+                                            alternative-text="Remove"
+                                            title="Remove"
+                                            data-id={visit.recordId}
+                                            onclick={handleRemove}
+                                        ></lightning-button-icon>
+                                    </div>
+                                </li>
+                            </template>
+                        </ol>
+                    </template>
+                    <template lwc:else>
+                        <div class="empty-state slds-m-top_small">
+                            <lightning-icon icon-name="utility:location" size="small" class="slds-m-bottom_x-small"></lightning-icon>
+                            <p>No visits yet.</p>
+                            <p class="slds-text-body_small slds-text-color_weak">Search an Account or Lead above to add it to the route.</p>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <div class="slds-modal__footer modal-footer">
+                <lightning-button label="Cancel" onclick={handleCancel} class="footer-button" stretch disabled={saving}></lightning-button>
+                <lightning-button label="Save &amp; New" onclick={handleSaveAndNew} class="footer-button" stretch disabled={saving}></lightning-button>
+                <lightning-button variant="brand" label="Save" onclick={handleSave} class="footer-button" stretch disabled={saving}></lightning-button>
+            </div>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+</template>

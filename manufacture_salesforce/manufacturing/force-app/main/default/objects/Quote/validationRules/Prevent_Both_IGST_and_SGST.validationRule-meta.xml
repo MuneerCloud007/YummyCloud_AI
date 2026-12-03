@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Both_IGST_and_SGST</fullName>
+    <active>false</active>
+    <errorConditionFormula>AND(NOT(ISBLANK(IGST__c)), NOT(ISBLANK(SGST__c)))</errorConditionFormula>
+    <errorMessage>You cannot enter both IGST and SGST. Please choose only one based on the location of the transaction.</errorMessage>
+</ValidationRule>

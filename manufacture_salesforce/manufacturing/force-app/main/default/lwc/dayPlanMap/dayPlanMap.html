@@ -1,0 +1,123 @@
+<template>
+    <lightning-card title="Visits Map" icon-name="standard:address">
+        <lightning-button-icon
+            slot="actions"
+            icon-name="utility:refresh"
+            variant="border-filled"
+            alternative-text="Refresh map"
+            title="Refresh map"
+            onclick={handleRefresh}
+        ></lightning-button-icon>
+
+        <div class="body">
+            <template lwc:if={errorMessage}>
+                <p class="slds-text-color_error">{errorMessage}</p>
+            </template>
+            <template lwc:elseif={loading}>
+                <div class="loading"><lightning-spinner alternative-text="Loading map" size="small"></lightning-spinner></div>
+            </template>
+            <template lwc:else>
+                <!-- Day summary -->
+                <div class="chips">
+                    <span class="chip"><lightning-icon icon-name="utility:home" size="xx-small" alternative-text=""></lightning-icon>{addressCountLabel}</span>
+                    <span class="chip"><lightning-icon icon-name="utility:checkin" size="xx-small" alternative-text=""></lightning-icon>{visitCountLabel}</span>
+                    <span class="chip">
+                        <lightning-icon icon-name="utility:travel_and_places" size="xx-small" alternative-text=""></lightning-icon>
+                        <lightning-formatted-number value={totalKm} maximum-fraction-digits="1"></lightning-formatted-number>&nbsp;km
+                    </span>
+                </div>
+
+                <!-- All addresses (above the map) -->
+                <div>
+                    <button type="button" class={allButtonClass} aria-pressed={allPressed} onclick={handleAllClick}>
+                        <lightning-icon icon-name="utility:home" size="xx-small" alternative-text=""></lightning-icon>
+                        All addresses
+                    </button>
+                </div>
+
+                <template lwc:if={hasMapContent}>
+                    <c-field-sales-leaflet-map locations={mapLocations} stops={mapStops} height="24rem"></c-field-sales-leaflet-map>
+                </template>
+                <template lwc:else>
+                    <p class="empty">{emptyText}</p>
+                </template>
+
+                <!-- Legend for the current view -->
+                <div class="legend">
+                    <template lwc:if={isAllView}>
+                        <span class="legend-item"><span class="legend-house legend-house_pending"></span>Pending</span>
+                        <span class="legend-item"><span class="legend-house legend-house_done"></span>Completed</span>
+                        <span class="legend-item"><span class="legend-house legend-house_other"></span>Outside plan</span>
+                    </template>
+                    <template lwc:else>
+                        <span class="legend-item"><span class="legend-point legend-point_in"></span>Check-in</span>
+                        <span class="legend-item"><span class="legend-point legend-point_out"></span>Check-out</span>
+                        <span class="legend-item"><span class="legend-house legend-house_other"></span>{addressLegendLabel}</span>
+                    </template>
+                </div>
+
+                <!-- Visit cards (below the map): click one to show that visit on the map -->
+                <template lwc:if={hasVisitCards}>
+                    <div class="visits">
+                        <h3 class="visits-title">Visits ({checkIns.length})</h3>
+                        <template for:each={visitCards} for:item="card">
+                            <button
+                                key={card.checkInId}
+                                type="button"
+                                class={card.className}
+                                aria-pressed={card.pressed}
+                                data-id={card.checkInId}
+                                onclick={handleVisitClick}
+                            >
+                                <span class="card-head">
+                                    <span class="step">{card.sequence}</span>
+                                    <span class="card-title">
+                                        <span class="card-name">Visit {card.sequence} · {card.customerName}</span>
+                                        <span class="card-type">
+                                            <lightning-icon icon-name={card.icon} size="xx-small" alternative-text=""></lightning-icon>
+                                            {card.objectApiName}
+                                        </span>
+                                    </span>
+                                    <span class={card.planTagClass}>{card.planTag}</span>
+                                </span>
+                                <span class="card-row">
+                                    <span class="mark mark_in"></span>
+                                    <span class="card-label">In</span>
+                                    <span class="time time_in"><lightning-formatted-date-time value={card.checkInTime} hour="2-digit" minute="2-digit"></lightning-formatted-date-time></span>
+                                    <span class="place">{card.checkInPlace}</span>
+                                </span>
+                                <span class="card-row">
+                                    <span class="mark mark_out"></span>
+                                    <span class="card-label">Out</span>
+                                    <template lwc:if={card.checkOutTime}>
+                                        <span class="time time_out"><lightning-formatted-date-time value={card.checkOutTime} hour="2-digit" minute="2-digit"></lightning-formatted-date-time></span>
+                                        <span class="place">{card.checkOutPlace}</span>
+                                    </template>
+                                    <template lwc:else>
+                                        <span class="muted">Not checked out yet</span>
+                                    </template>
+                                </span>
+                                <template lwc:if={card.checkOutTime}>
+                                    <span class="card-foot">
+                                        <template lwc:if={card.duration}><span>{card.duration}</span></template>
+                                        <template lwc:if={card.hasKm}>
+                                            <span>·</span>
+                                            <span><lightning-formatted-number value={card.distanceKm} maximum-fraction-digits="1"></lightning-formatted-number> km</span>
+                                        </template>
+                                    </span>
+                                </template>
+                            </button>
+                        </template>
+                    </div>
+                </template>
+
+                <template lwc:if={missingNames}>
+                    <p class="missing">
+                        <lightning-icon icon-name="utility:warning" size="xx-small" alternative-text="Warning"></lightning-icon>
+                        <span>Not on map (no address location): {missingNames}</span>
+                    </p>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Configuration for PDF send on email which includes email subject and body.</description>
+    <label>PDF Config</label>
+    <pluralLabel>PDF Configs</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

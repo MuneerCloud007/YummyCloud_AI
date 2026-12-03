@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>YummyCloud_AI</fullName>
+    <active>true</active>
+    <businessProcess>Sales Lead</businessProcess>
+    <description>Leads created and qualified through the WhatsApp integration (Node.js bot).</description>
+    <label>YummyCloud AI</label>
+    <picklistValues>
+        <picklist>Chat_Mode__c</picklist>
+        <values><fullName>Bot</fullName><default>true</default></values>
+        <values><fullName>Agent</fullName><default>false</default></values>
+    </picklistValues>
+</RecordType>

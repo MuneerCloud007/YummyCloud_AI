@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Check_Out_Location_Source__c</fullName>
+    <description>Where the Check Out location came from: phone GPS (Salesforce mobile app) or a computer browser.</description>
+    <label>Check Out Location Source</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Mobile GPS</fullName>
+                <default>false</default>
+                <label>Mobile GPS</label>
+            </value>
+            <value>
+                <fullName>Browser</fullName>
+                <default>false</default>
+                <label>Browser</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

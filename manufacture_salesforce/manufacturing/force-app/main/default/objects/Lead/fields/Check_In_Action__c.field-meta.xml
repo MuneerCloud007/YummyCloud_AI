@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Check_In_Action__c</fullName>
+    <description>The viewing user&apos;s next check-in action on this lead: Check In, Check Out (only on the lead with their open visit) or Busy (open visit at another lead). Drives the Lead page header buttons.</description>
+    <externalId>false</externalId>
+    <formula>IF(AND(ISBLANK($User.Open_Check_In_Lead__c), ISBLANK($User.Open_Check_In_Account__c)), &quot;Check In&quot;, IF($User.Open_Check_In_Lead__c = CASESAFEID(Id), &quot;Check Out&quot;, &quot;Busy&quot;))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Check In Action</label>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

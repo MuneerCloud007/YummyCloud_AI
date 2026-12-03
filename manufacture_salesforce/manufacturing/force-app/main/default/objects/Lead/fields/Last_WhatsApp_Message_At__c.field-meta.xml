@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Last_WhatsApp_Message_At__c</fullName>
+    <label>Last WhatsApp Message At</label>
+    <description>Time of the last WhatsApp message in this conversation.</description>
+    <type>DateTime</type>
+    <required>false</required>
+</CustomField>

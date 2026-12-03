@@ -1,0 +1,190 @@
+<template>
+    <div class="slds-p-around_medium">
+        <!-- DISPLAY ON TASK RECORD PAGE -->
+        <template if:true={isTaskPage}>
+            <template if:true={taskAudioUrl}>
+                <div class="slds-size_1-of-1">
+                    <audio src={taskAudioUrl} controls class="slds-size_1-of-1"></audio>
+                </div>
+            </template>
+            <template if:false={taskAudioUrl}>
+                <p class="slds-text-color_weak">No voice recording attached to this Task.</p>
+            </template>
+        </template>
+
+        <!-- DISPLAY ON LEAD / OTHER RECORD PAGES -->
+        <template if:false={isTaskPage}>
+            
+            <!-- Timer & Status Display (Centered) -->
+            <div class="slds-grid slds-grid_vertical slds-grid_align-center slds-align_absolute-center slds-m-bottom_medium">
+                
+                <!-- Timer Display -->
+                <div class="slds-text-heading_large slds-m-bottom_small record-timer slds-text-align_center">
+                    {formattedTime}
+                </div>
+
+                <!-- Status Indicator -->
+                <div class="slds-m-bottom_medium slds-text-align_center">
+                    <template if:true={isRecording}>
+                        <lightning-badge label="Recording..." icon-name="utility:record" class="slds-theme_error"></lightning-badge>
+                    </template>
+                    <template if:true={isPaused}>
+                        <lightning-badge label="Paused" icon-name="utility:pause" class="slds-theme_warning"></lightning-badge>
+                    </template>
+                    <template if:true={hasRecorded}>
+                        <lightning-badge label="Recording Ready" icon-name="utility:success" class="slds-theme_success"></lightning-badge>
+                    </template>
+                </div>
+            </div>
+
+            <!-- RESPONSIVE GRID: Player & Task Subject Side-by-Side on Desktop, Stacked on Mobile -->
+            <template if:true={hasRecorded}>
+                <!-- <div class="slds-grid slds-wrap slds-gutters slds-m-bottom_medium slds-grid_vertical-align-center"> -->
+                    
+                    <!-- Audio Player Column -->
+                    <!-- <div class="slds-col slds-size_1-of-1 slds-m-bottom_small_only">
+                        <div class="audio-container">
+                            <audio src={audioUrl} controls class="slds-size_1-of-1"></audio>
+                        </div>
+                    </div> -->
+
+                    <div class="slds-grid slds-wrap slds-gutters slds-m-bottom_medium slds-grid_vertical-align-center">
+                        <div class="slds-col slds-size_1-of-1 slds-m-bottom_small_only">
+                            <div class="audio-container">
+                                <audio src={audioUrl} controls class="audio-player"></audio>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Task Subject Input Column -->
+                    <!-- <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+                        <lightning-input 
+                            type="text" 
+                            label="Task Subject" 
+                            required 
+                            value={taskSubject} 
+                            onchange={handleSubjectChange}
+                            class="task-subject-input">
+                        </lightning-input>
+                    </div> -->
+
+                <!-- </div> -->
+            </template>
+
+            <!-- INITIAL RECORD BUTTON (CENTERED) -->
+            <template if:true={isIdle}>
+                <div class="slds-grid slds-grid_align-center">
+                    <lightning-button 
+                        label="Record" 
+                        icon-name="utility:record" 
+                        variant="destructive" 
+                        onclick={startRecording}>
+                    </lightning-button>
+                </div>
+            </template>
+
+            <!-- RECORDING IN PROGRESS BUTTONS (CENTERED) -->
+            <template if:true={isRecording}>
+                <div class="slds-grid slds-grid_align-center slds-wrap">
+                    <lightning-button 
+                        label="Pause" 
+                        icon-name="utility:pause" 
+                        onclick={pauseRecording} 
+                        class="slds-m-around_x-small">
+                    </lightning-button>
+                    <lightning-button 
+                        label="Stop" 
+                        icon-name="utility:stop" 
+                        variant="brand" 
+                        onclick={stopRecording}
+                        class="slds-m-around_x-small">
+                    </lightning-button>
+                </div>
+            </template>
+
+            <!-- PAUSED BUTTONS (CENTERED) -->
+            <template if:true={isPaused}>
+                <div class="slds-grid slds-grid_align-center slds-wrap">
+                    <lightning-button 
+                        label="Resume" 
+                        icon-name="utility:play" 
+                        variant="brand" 
+                        onclick={resumeRecording} 
+                        class="slds-m-around_x-small">
+                    </lightning-button>
+                    <lightning-button 
+                        label="Stop" 
+                        icon-name="utility:stop" 
+                        variant="neutral" 
+                        onclick={stopRecording}
+                        class="slds-m-around_x-small">
+                    </lightning-button>
+                </div>
+            </template>
+
+            <!-- ACTION BUTTONS AFTER RECORDING (RIGHT-ALIGNED ON DESKTOP, CENTERED/RESPONSIVE ON MOBILE) -->
+            <template if:true={hasRecorded}>
+                <div class="slds-grid slds-grid_align-end slds-wrap action-button-group">
+                    <lightning-button 
+                        label="Re-record" 
+                        icon-name="utility:refresh" 
+                        onclick={handleReRecord} 
+                        class="slds-m-around_x-small">
+                    </lightning-button>
+                    <lightning-button 
+                        label="Cancel" 
+                        icon-name="utility:close" 
+                        onclick={resetRecording} 
+                        class="slds-m-around_x-small">
+                    </lightning-button>
+                    <lightning-button 
+                        label="Save" 
+                        icon-name="utility:check" 
+                        variant="success" 
+                        disabled={isSaving} 
+                        onclick={handleSave} 
+                        class="slds-m-around_x-small">
+                    </lightning-button>
+                </div>
+            </template>
+
+            <template if:true={isSaving}>
+                <lightning-spinner alternative-text="Saving..." size="medium"></lightning-spinner>
+            </template>
+
+            <!-- VOICE RECORDINGS LIST -->
+            <div class="recordings-section slds-m-top_large">
+                <div class="recordings-header slds-m-bottom_small">
+                    <lightning-icon icon-name="utility:volume_high" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                    <span class="slds-text-heading_small">Voice Recordings</span>
+                    <template if:true={hasVoiceRecordings}>
+                        <lightning-badge label={recordingCount} class="slds-m-left_x-small"></lightning-badge>
+                    </template>
+                </div>
+
+                <template if:true={hasVoiceRecordings}>
+                    <div class="recordings-list">
+                        <template for:each={voiceRecordings} for:item="rec">
+                            <div key={rec.id} class="recording-row">
+                                <div class="recording-meta">
+                                    <lightning-icon icon-name="utility:microphone" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                                    <span class="recording-title">{rec.title}</span>
+                                    <span class="recording-date">{rec.createdDate}</span>
+                                </div>
+                                <audio src={rec.downloadUrl} controls class="recording-audio"></audio>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+
+                <template if:false={hasVoiceRecordings}>
+                    <div class="recordings-empty">
+                        <lightning-icon icon-name="utility:microphone" size="small" class="slds-m-right_x-small"></lightning-icon>
+                        <span>No recordings yet. Hit Record above to get started.</span>
+                    </div>
+                </template>
+            </div>
+
+        </template>
+    </div>
+</template>

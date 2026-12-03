@@ -1,0 +1,30 @@
+# Secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Dependencies / build
+node_modules/
+.vercel/
+dist/
+coverage/
+
+# Salesforce CLI local state (org caches, auth config)
+.sf/
+.sfdx/
+**/.sf/
+**/.sfdx/
+.localdevserver/
+**/.localdevserver/
+
+# Claude Code local settings
+.claude/settings.local.json
+**/.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log

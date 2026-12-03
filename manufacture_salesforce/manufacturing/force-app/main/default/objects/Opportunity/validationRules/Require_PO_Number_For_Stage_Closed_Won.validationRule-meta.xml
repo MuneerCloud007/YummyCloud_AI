@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_PO_Number_For_Stage_Closed_Won</fullName>
+    <active>false</active>
+    <errorConditionFormula>AND(
+    IsWon = True,
+    ISBLANK(PO_Number__c)
+)</errorConditionFormula>
+    <errorDisplayField>PO_Number__c</errorDisplayField>
+    <errorMessage>You must provide a PO Number before setting this Opportunity to Closed Won.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Day_Plan_Highlights</fullName>
+    <fields>Name</fields>
+    <fields>Plan_Date__c</fields>
+    <fields>Assigned_To__c</fields>
+    <fields>Status__c</fields>
+    <fields>Total_Visits__c</fields>
+    <fields>Visits_Completed__c</fields>
+    <label>Day Plan Highlights</label>
+</CompactLayout>

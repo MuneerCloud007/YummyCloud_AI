@@ -1,0 +1,87 @@
+<template>
+    <lightning-card title={title} icon-name="custom:custom55">
+        <lightning-button-icon
+            slot="actions"
+            icon-name="utility:refresh"
+            alternative-text="Refresh"
+            title="Refresh"
+            onclick={handleRefresh}
+        ></lightning-button-icon>
+
+        <template lwc:if={errorMessage}>
+            <p class="slds-p-horizontal_medium slds-text-color_error">{errorMessage}</p>
+        </template>
+
+        <!-- Phone: one card per check-in -->
+        <template lwc:if={showCards}>
+            <ul class="cards">
+                <template for:each={rows} for:item="row">
+                    <li key={row.id} class="card">
+                        <div class="card-header">
+                            <a href={row.recordUrl} class="card-name">{row.name}</a>
+                            <span class="card-amount">
+                                <lightning-formatted-number
+                                    value={row.distanceKm}
+                                    minimum-fraction-digits="2"
+                                    maximum-fraction-digits="2"
+                                ></lightning-formatted-number>
+                                <span class="unit">km ·</span>
+                                <lightning-formatted-number value={row.travelExpense} format-style="currency" currency-code="INR"></lightning-formatted-number>
+                            </span>
+                        </div>
+                        <div class="card-line">
+                            <span class="dot dot-in"></span>
+                            <span class="card-label">In</span>
+                            <lightning-formatted-date-time
+                                value={row.checkInTime}
+                                day="2-digit"
+                                month="short"
+                                hour="2-digit"
+                                minute="2-digit"
+                            ></lightning-formatted-date-time>
+                        </div>
+                        <div class="card-line">
+                            <span class="dot dot-out"></span>
+                            <span class="card-label">Out</span>
+                            <template lwc:if={row.checkOutTime}>
+                                <lightning-formatted-date-time
+                                    value={row.checkOutTime}
+                                    day="2-digit"
+                                    month="short"
+                                    hour="2-digit"
+                                    minute="2-digit"
+                                ></lightning-formatted-date-time>
+                            </template>
+                            <template lwc:else>
+                                <span class="slds-text-color_weak">Not checked out</span>
+                            </template>
+                        </div>
+                        <template lwc:if={row.checkOutMapUrl}>
+                            <a href={row.checkOutMapUrl} target="_blank" class="card-place">
+                                <lightning-icon icon-name="utility:location" size="xx-small" class="slds-m-right_xx-small"></lightning-icon>
+                                {row.checkOutPlace}
+                            </a>
+                        </template>
+                    </li>
+                </template>
+            </ul>
+        </template>
+
+        <!-- Desktop: table -->
+        <template lwc:if={showTable}>
+            <div class="table">
+                <lightning-datatable
+                    key-field="id"
+                    data={rows}
+                    columns={columns}
+                    hide-checkbox-column
+                    column-widths-mode="auto"
+                ></lightning-datatable>
+            </div>
+        </template>
+
+        <template lwc:if={isEmpty}>
+            <p class="slds-p-horizontal_medium slds-text-color_weak">You have no check-ins at this lead yet.</p>
+        </template>
+    </lightning-card>
+</template>

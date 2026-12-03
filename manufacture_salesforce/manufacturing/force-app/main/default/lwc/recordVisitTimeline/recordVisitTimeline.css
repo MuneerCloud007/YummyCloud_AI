@@ -1,0 +1,29 @@
+:host { display: block; }
+
+.mobile-action { padding: .75rem .75rem 0; }
+.address { padding: .75rem; border-bottom: 1px solid var(--lwc-colorBorder, #dddbda); }
+.address-title { margin: 0 0 .35rem; color: #032d60; font-size: .8125rem; font-weight: 700; }
+.address-empty { margin: 0; color: #706e6b; font-size: .8125rem; }
+.month-group { border-bottom: 1px solid var(--lwc-colorBorder, #dddbda); }
+.month-heading { margin: 0; background: #f3f3f3; color: #032d60; font-size: .8125rem; font-weight: 700; }
+.month-toggle { display: flex; width: 100%; min-height: 2.25rem; align-items: center; padding: .55rem .75rem; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.month-toggle:hover { background: #e5e5e5; }
+.month-toggle:focus-visible { outline: 2px solid #0176d3; outline-offset: -2px; }
+.timeline { margin: 0; padding: .5rem .75rem .25rem; list-style: none; }
+.timeline-item { display: flex; min-height: 6.7rem; }
+.rail { width: 2rem; display: flex; flex-direction: column; align-items: center; }
+.marker { z-index: 1; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; color: #fff; }
+.marker_done { background: #2e844a; }
+.marker_open { background: #0176d3; }
+.marker lightning-icon { --slds-c-icon-color-foreground-default: #fff; }
+.line { flex: 1; width: 2px; min-height: 1rem; background: #c9c9c9; }
+.visit-content { flex: 1; min-width: 0; padding: 0 .25rem .8rem; }
+.visit-heading { display: flex; justify-content: space-between; gap: .5rem; align-items: center; }
+.visit-title { color: #0176d3; font-size: .875rem; font-weight: 700; }
+.status { border-radius: .75rem; padding: .1rem .45rem; font-size: .6875rem; font-weight: 700; white-space: nowrap; }
+.status_done { background: #e3f3e8; color: #1f6b36; }
+.status_open { background: #e5f3ff; color: #014486; }
+.visit-time { margin: .25rem 0 0; color: #181818; font-size: .8125rem; }
+.visit-detail { margin: .12rem 0 0; color: #706e6b; font-size: .75rem; }
+.empty-state { padding: 2rem 1rem; text-align: center; color: #706e6b; }
+.empty-state p { margin: .6rem 0 0; }

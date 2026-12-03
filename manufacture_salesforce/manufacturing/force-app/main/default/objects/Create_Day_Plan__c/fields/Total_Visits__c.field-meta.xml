@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_Visits__c</fullName>
+    <description>Number of stops (Account and Lead visits) in this day plan.</description>
+    <label>Total Visits</label>
+    <summaryForeignKey>Day_Plan_Visit__c.Day_Plan__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>WhatsApp Agent</label>
+    <classAccesses><apexClass>WhatsAppChatController</apexClass><enabled>true</enabled></classAccesses>
+    <description>Access to YummyCloud AI WhatsApp fields, record type and chat.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <fieldPermissions><editable>true</editable><field>Lead.WhatsApp_Number__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Lead.Product_Interested__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Lead.Question_1__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Lead.Question_2__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Lead.Question_3__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Lead.Question_4__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Lead.Question_5__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Lead.Chat_Mode__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Lead.Last_WhatsApp_Message_At__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Lead.WhatsApp_Task_Created__c</field><readable>true</readable></fieldPermissions>
+    <recordTypeVisibilities><recordType>Lead.YummyCloud_AI</recordType><visible>true</visible></recordTypeVisibilities>
+    <externalCredentialPrincipalAccesses><enabled>true</enabled><externalCredentialPrincipal>Node_WhatsApp_API-NodeApi</externalCredentialPrincipal></externalCredentialPrincipalAccesses>
+</PermissionSet>

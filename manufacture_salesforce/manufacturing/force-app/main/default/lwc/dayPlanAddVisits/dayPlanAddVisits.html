@@ -1,0 +1,91 @@
+<template>
+    <lightning-modal-header label="Add Visits">
+        <p class="slds-text-body_small slds-text-color_weak">{subtitle}</p>
+    </lightning-modal-header>
+
+    <lightning-modal-body>
+        <template lwc:if={errorMessage}>
+            <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_small" role="alert">
+                <h2>{errorMessage}</h2>
+            </div>
+        </template>
+
+        <template lwc:if={loading}>
+            <div class="loading"><lightning-spinner alternative-text="Loading Accounts and Leads" size="small"></lightning-spinner></div>
+        </template>
+        <template lwc:else>
+            <div class="picker">
+                <!-- Accounts | Leads switch; ticks are kept when switching -->
+                <div class="tabs" role="tablist" aria-label="Record type">
+                    <template for:each={tabs} for:item="tab">
+                        <button
+                            key={tab.value}
+                            type="button"
+                            role="tab"
+                            class={tab.className}
+                            aria-selected={tab.selected}
+                            data-type={tab.value}
+                            onclick={handleTab}
+                        >
+                            <lightning-icon icon-name={tab.icon} size="x-small" alternative-text=""></lightning-icon>
+                            <span>{tab.label}</span>
+                            <span class="count">{tab.count}</span>
+                        </button>
+                    </template>
+                </div>
+
+                <lightning-input
+                    type="search"
+                    label="Search"
+                    variant="label-hidden"
+                    placeholder={searchPlaceholder}
+                    value={searchTerm}
+                    onchange={handleSearch}
+                ></lightning-input>
+
+                <div class="select-all-row">
+                    <label class="check-label">
+                        <input type="checkbox" class="select-all" checked={allShownSelected} disabled={saving} onchange={handleSelectAll} />
+                        <span>Select all shown</span>
+                    </label>
+                    <span class="slds-text-color_weak">{shownLabel}</span>
+                </div>
+
+                <div class="list" role="listbox" aria-multiselectable="true" aria-label="Accounts and Leads to add">
+                    <template lwc:if={hasRows}>
+                        <template for:each={rows} for:item="row">
+                            <label key={row.recordId} class={row.className}>
+                                <input type="checkbox" data-id={row.recordId} checked={row.checked} disabled={saving} onchange={handleCheck} />
+                                <lightning-icon icon-name={row.icon} size="small" alternative-text={row.objectApiName}></lightning-icon>
+                                <span class="row-text">
+                                    <span class="row-name" title={row.name}>{row.name}</span>
+                                    <template lwc:if={row.detail}>
+                                        <span class="row-detail" title={row.detail}>{row.detail}</span>
+                                    </template>
+                                </span>
+                            </label>
+                        </template>
+                    </template>
+                    <template lwc:else>
+                        <div class="empty">{emptyText}</div>
+                    </template>
+                </div>
+
+                <p class="hint">
+                    <lightning-icon icon-name="utility:info" size="xx-small" alternative-text=""></lightning-icon>
+                    <span>{hintText}</span>
+                </p>
+            </div>
+        </template>
+    </lightning-modal-body>
+
+    <lightning-modal-footer>
+        <div class="footer">
+            <span class="summary">{selectedSummary}</span>
+            <div class="footer-buttons">
+                <lightning-button label="Cancel" onclick={handleCancel} disabled={saving}></lightning-button>
+                <lightning-button variant="brand" label={addLabel} onclick={handleAdd} disabled={addDisabled}></lightning-button>
+            </div>
+        </div>
+    </lightning-modal-footer>
+</template>

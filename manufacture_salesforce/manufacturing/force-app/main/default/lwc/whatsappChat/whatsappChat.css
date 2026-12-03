@@ -1,0 +1,25 @@
+.actions { display: flex; align-items: center; }
+.banner { display: flex; align-items: center; padding: 0.4rem 1rem; font-size: 0.8125rem; }
+.banner-bot { background: #eef4ff; color: #0b5cab; }
+.banner-agent { background: #ebf7e6; color: #2e844a; }
+.layout { padding: 0 0.75rem 0.75rem; }
+.chat { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.messages { position: relative; height: 26rem; overflow-y: auto; padding: 0.5rem; background: #efeae2; border-radius: 0.25rem; }
+.spinner-holder { position: relative; height: 3rem; }
+.empty { text-align: center; color: #706e6b; margin-top: 2rem; }
+.row { display: flex; margin: 0.25rem 0; }
+.row-in { justify-content: flex-start; }
+.row-out { justify-content: flex-end; }
+.row-system { justify-content: center; }
+.bubble { max-width: 75%; padding: 0.35rem 0.6rem; border-radius: 0.5rem; box-shadow: 0 1px 1px rgba(0,0,0,.08); }
+.bubble-user { background: #fff; }
+.bubble-ai { background: #d9fdd3; }
+.bubble-agent { background: #cfe9ff; }
+.bubble-failed { border: 1px solid #ea001e; }
+.who { font-size: 0.6875rem; font-weight: 700; color: #3e3e3c; }
+.text { white-space: pre-wrap; word-break: break-word; }
+.meta { font-size: 0.6875rem; color: #706e6b; text-align: right; }
+.ticks { margin-left: 0.25rem; }
+.system { font-size: 0.75rem; color: #514f4d; background: #fff8d6; padding: 0.15rem 0.5rem; border-radius: 0.75rem; }
+.composer { display: flex; align-items: flex-end; margin-top: 0.5rem; }
+.composer lightning-textarea { flex: 1 1 auto; }

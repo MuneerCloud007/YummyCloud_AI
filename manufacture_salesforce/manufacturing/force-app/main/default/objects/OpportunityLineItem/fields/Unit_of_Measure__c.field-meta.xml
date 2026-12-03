@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Unit_of_Measure__c</fullName>
+    <label>Unit of Measure</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>sqft</fullName>
+                <default>true</default>
+                <label>sqft</label>
+            </value>
+            <value>
+                <fullName>box</fullName>
+                <default>false</default>
+                <label>box</label>
+            </value>
+            <value>
+                <fullName>piece</fullName>
+                <default>false</default>
+                <label>piece</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,96 @@
+.map-host {
+    border-radius: 0.25rem;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.map-host_hidden {
+    display: none;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: 0.5rem 0 0.75rem;
+    font-size: 0.8125rem;
+}
+
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+}
+
+.legend-in,
+.legend-out {
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-right: 0.375rem;
+    color: #fff;
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.125rem;
+    text-align: center;
+}
+
+.legend-in {
+    background-color: #2e844a;
+    border-radius: 50%;
+}
+
+.legend-out {
+    background-color: #ba0517;
+    border-radius: 3px;
+}
+
+.legend-line {
+    width: 1.5rem;
+    margin-right: 0.375rem;
+    border-top: 3px solid #2e844a;
+}
+
+.legend-line_to-address {
+    border-top: 3px dotted #0176d3;
+}
+
+.legend-line_from-address {
+    border-top: 3px dotted #dd7a01;
+}
+
+.legend-line_dashed {
+    border-top: 3px dashed #706e6b;
+}
+
+.legend-address {
+    display: inline-block;
+    width: 0.875rem;
+    height: 0.875rem;
+    margin-right: 0.25rem;
+    border: 2px solid;
+    border-radius: 3px;
+    background: #fff;
+    vertical-align: middle;
+}
+
+.legend-address_pending {
+    border-color: #dd7a01;
+}
+
+.legend-address_completed {
+    border-color: #2e844a;
+}
+
+.legend-address_other {
+    border-color: #706e6b;
+}
+
+.legend-area {
+    display: inline-block;
+    width: 0.875rem;
+    height: 0.875rem;
+    margin-right: 0.25rem;
+    border: 1.5px dashed #0176d3;
+    border-radius: 50%;
+    background: rgba(1, 118, 211, 0.08);
+    vertical-align: middle;
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR_Lead_PAN_Format</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+NOT(ISBLANK(PAN__c)),
+NOT(REGEX(PAN__c, &quot;[A-Z]{5}[0-9]{4}[A-Z]{1}&quot;))
+)</errorConditionFormula>
+    <errorDisplayField>PAN__c</errorDisplayField>
+    <errorMessage>PAN must match format AAAAA9999A (example).</errorMessage>
+</ValidationRule>

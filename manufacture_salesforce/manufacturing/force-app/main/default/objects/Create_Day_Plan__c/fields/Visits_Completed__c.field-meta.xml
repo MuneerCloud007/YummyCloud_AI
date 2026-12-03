@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Visits_Completed__c</fullName>
+    <description>Number of stops in this day plan marked Visited.</description>
+    <label>Visits Completed</label>
+    <summaryFilterItems>
+        <field>Day_Plan_Visit__c.Status__c</field>
+        <operation>equals</operation>
+        <value>Visited</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Day_Plan_Visit__c.Day_Plan__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

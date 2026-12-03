@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>To_Warehouse__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <label>To Warehouse</label>
+    <referenceTo>Warehouse__c</referenceTo>
+    <relationshipLabel>Stock Transfers (To Warehouse)</relationshipLabel>
+    <relationshipName>Stock_Transfers_To_Warehouse</relationshipName>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

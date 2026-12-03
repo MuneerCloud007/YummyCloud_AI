@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WhatsApp_Task_Created__c</fullName>
+    <label>WhatsApp Task Created</label>
+    <description>Set when the follow-up Task is created after all 5 questions are answered. Prevents duplicate Tasks.</description>
+    <type>Checkbox</type>
+    <defaultValue>false</defaultValue>
+</CustomField>

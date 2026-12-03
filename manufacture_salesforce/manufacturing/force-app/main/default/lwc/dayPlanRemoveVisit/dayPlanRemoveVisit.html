@@ -1,0 +1,39 @@
+<template>
+    <lightning-modal-header label="Remove Visit"></lightning-modal-header>
+
+    <lightning-modal-body>
+        <template lwc:if={errorMessage}>
+            <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_small" role="alert">
+                <h2>{errorMessage}</h2>
+            </div>
+        </template>
+
+        <div class="confirm">
+            <lightning-icon icon-name="utility:warning" variant="warning" size="small" alternative-text="Warning"></lightning-icon>
+            <div class="confirm-text">
+                <p class="question">{question}</p>
+                <div class="record">
+                    <lightning-icon icon-name={icon} size="small" alternative-text={objectApiName}></lightning-icon>
+                    <div class="record-text">
+                        <p class="record-name">{name}</p>
+                        <template lwc:if={address}>
+                            <p class="slds-text-body_small slds-text-color_weak">{address}</p>
+                        </template>
+                    </div>
+                </div>
+                <p class="slds-text-body_small slds-text-color_weak">{note}</p>
+            </div>
+        </div>
+    </lightning-modal-body>
+
+    <lightning-modal-footer>
+        <lightning-button label="Cancel" onclick={handleCancel} disabled={removing}></lightning-button>
+        <lightning-button
+            class="slds-m-left_x-small"
+            variant="destructive"
+            label={removeLabel}
+            onclick={handleRemove}
+            disabled={removing}
+        ></lightning-button>
+    </lightning-modal-footer>
+</template>

@@ -1,0 +1,37 @@
+.confirm {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+}
+
+.confirm-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.question {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+/* The Account / Lead being removed */
+.record {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--slds-g-color-border-base-1, #e5e5e5);
+    border-radius: 0.5rem;
+    background: var(--slds-g-color-neutral-base-95, #f3f3f3);
+}
+
+.record-text {
+    min-width: 0;
+    word-break: break-word;
+}
+
+.record-name {
+    font-weight: 600;
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Distance_Travelled_Km__c</fullName>
+    <description>Straight-line distance (Haversine) from the check-in GPS to the check-out GPS of this visit. 0 until Check Out.</description>
+    <externalId>false</externalId>
+    <label>Distance Travelled (Km)</label>
+    <precision>16</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

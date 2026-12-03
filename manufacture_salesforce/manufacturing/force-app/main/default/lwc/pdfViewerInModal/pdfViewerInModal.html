@@ -1,0 +1,209 @@
+<template>
+    <div class="slds-p-around_medium modal-body-container">
+
+        <!-- Landing Screen: shown on record page before user initiates PDF generation -->
+        <template if:true={isLanding}>
+            <div class="landing-screen">
+                <div class="landing-icon">
+                    <lightning-icon icon-name={objectIcon} size="large" alternative-text="PDF"></lightning-icon>
+                </div>
+                <h2 class="slds-text-heading_medium slds-m-top_medium">{landingHeading}</h2>
+                <p class="slds-text-body_regular slds-text-color_weak slds-m-top_x-small">
+                    Generate, preview, download, or share a PDF for this record.
+                </p>
+                <div class="slds-m-top_large">
+                    <lightning-button
+                        label={createPdfLabel}
+                        icon-name="utility:pdf_ext"
+                        variant="brand"
+                        onclick={handleCreatePdf}
+                        class="create-pdf-btn">
+                    </lightning-button>
+                </div>
+            </div>
+        </template>
+
+        <!-- Main content: loading / error / PDF preview -->
+        <template if:false={isLanding}>
+
+            <template if:true={isLoading}>
+                <div style="position:relative; min-height:450px;">
+                    <lightning-spinner style="position:absolute; top:0; left:0; height:450px;"
+                        alternative-text="Loading" size="medium">
+                    </lightning-spinner>
+                </div>
+            </template>
+
+            <!-- Error state -->
+            <template if:true={errorMessage}>
+                <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                    <lightning-icon icon-name="utility:error" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                    {errorMessage}
+                </div>
+                <template if:false={skipLanding}>
+                    <div class="slds-m-top_medium slds-text-align_center">
+                        <lightning-button label="Back" icon-name="utility:back" variant="neutral"
+                            onclick={handleBackToLanding}></lightning-button>
+                    </div>
+                </template>
+            </template>
+
+            <!-- Success state -->
+            <template if:true={isReady}>
+                <template if:false={showEmailForm}>
+
+                    <!-- Back link on record page -->
+                    <template if:false={skipLanding}>
+                        <div class="slds-m-bottom_small">
+                            <lightning-button label="Back" icon-name="utility:back" variant="base"
+                                onclick={handleBackToLanding}></lightning-button>
+                        </div>
+                    </template>
+
+                    <!-- PDF Preview via VF page iframe (desktop only) -->
+                    <template if:false={isMobile}>
+                        <div style="border:1px solid #dddbda; border-radius:4px; overflow:hidden; height:500px;">
+                            <iframe class="pdf-preview-iframe" width="100%" height="100%"
+                                style="border:none; display:block;" title="PDF Preview"></iframe>
+                        </div>
+                    </template>
+
+                    <!-- Mobile: native PDF rendering not supported in WebView -->
+                    <template if:true={isMobile}>
+                        <div class="mobile-pdf-notice slds-m-bottom_medium">
+                            <lightning-icon icon-name="utility:pdf_ext" size="small"
+                                class="slds-m-right_x-small"></lightning-icon>
+                            <span>PDF is ready. Use the buttons below to save or share.</span>
+                        </div>
+                    </template>
+
+                    <!-- File Name Builder -->
+                    <div class="slds-form-element slds-m-top_medium filename-container">
+                        <label class="slds-form-element__label" for="fileNameInput">
+                            File Name
+                            <span class="filename-hint">&nbsp;— type / to insert a record field</span>
+                        </label>
+                        <div class="slds-form-element__control">
+                            <input
+                                type="text"
+                                id="fileNameInput"
+                                class="slds-input"
+                                value={fileNameTemplate}
+                                oninput={handleFileNameInput}
+                                onblur={handleFileNameBlur}
+                                autocomplete="off"
+                                placeholder="e.g. Manufacturing_Order_{Name}"
+                            />
+                        </div>
+                        <!-- Field picker dropdown -->
+                        <template if:true={showFieldPicker}>
+                            <div class="field-picker-dropdown">
+                                <template if:true={hasFilteredFields}>
+                                    <template for:each={filteredFields} for:item="field">
+                                        <div
+                                            key={field.apiName}
+                                            data-api-name={field.apiName}
+                                            onmousedown={handleFieldSelect}
+                                            class="field-picker-item"
+                                        >
+                                            <span>{field.label}</span>
+                                            <span class="field-api-name">{field.apiName}</span>
+                                        </div>
+                                    </template>
+                                </template>
+                                <template if:false={hasFilteredFields}>
+                                    <div class="field-picker-empty">No fields match</div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="slds-grid slds-grid_align-center slds-wrap slds-m-top_medium action-buttons">
+                        <template if:false={isMobile}>
+                            <div class="action-btn-col">
+                                <lightning-button label="Download" icon-name="utility:download" variant="neutral"
+                                    onclick={handleDownload}></lightning-button>
+                            </div>
+                        </template>
+                        <div class="action-btn-col">
+                            <lightning-button label="Save and Send on Email" icon-name="utility:email" variant="neutral"
+                                onclick={handleShowEmailForm}></lightning-button>
+                        </div>
+                        <div class="action-btn-col">
+                            <lightning-button label="Save to Files" icon-name="utility:save" variant="brand"
+                                onclick={handleSave} disabled={isSaving}></lightning-button>
+                        </div>
+                        <div class="action-btn-col">
+                            <lightning-button label="Save and Send on WhatsApp" icon-name="utility:chat" variant="brand"
+                                onclick={handleSendOnWhatsApp} disabled={isSendingOnWhatsApp}>
+                            </lightning-button>
+                        </div>
+                    </div>
+
+                    <template if:true={showFieldPicker}>
+                        <div style="height:150px; width:100%;"></div>
+                    </template>
+
+                    <template if:true={isSaving}>
+                        <div class="slds-align_absolute-center slds-m-top_small">
+                            <lightning-spinner alternative-text="Saving..." size="small"></lightning-spinner>
+                        </div>
+                    </template>
+
+                </template>
+
+                <!-- Email form -->
+                <template if:true={showEmailForm}>
+                    <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_medium">
+                        <div class="slds-col slds-size_1-of-3">
+                            <lightning-button label="Back" icon-name="utility:back" variant="base"
+                                onclick={handleHideEmailForm}></lightning-button>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3 slds-text-align_center">
+                            <h2 class="slds-text-heading_medium">Email Message</h2>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3"></div>
+                    </div>
+
+                    <lightning-input label="To" type="email" placeholder="recipient@example.com" value={emailTo}
+                        onchange={handleEmailFieldChange} data-field="emailTo" required
+                        class="slds-m-bottom_small">
+                    </lightning-input>
+                    <lightning-input label="Subject" type="text" value={emailSubject}
+                        onchange={handleEmailFieldChange} data-field="emailSubject" required
+                        class="slds-m-bottom_small">
+                    </lightning-input>
+                    <lightning-textarea label="Body" value={emailBody} onchange={handleEmailFieldChange}
+                        data-field="emailBody" rows="10" class="slds-m-bottom_medium">
+                    </lightning-textarea>
+
+                    <!-- Footer: attachment info left, buttons right -->
+                    <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread slds-wrap">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_x-small">
+                            <span class="slds-text-body_small slds-text-color_weak">
+                                <lightning-icon icon-name="doctype:pdf" size="x-small"
+                                    class="slds-m-right_xx-small"></lightning-icon>
+                                Attachment: {attachmentFileName}
+                            </span>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 email-action-buttons">
+                            <lightning-button label="Cancel" variant="neutral" onclick={handleHideEmailForm}
+                                class="slds-m-right_small"></lightning-button>
+                            <lightning-button label="Send and Save" icon-name="utility:send" variant="brand"
+                                onclick={handleSendEmail} disabled={isSending}></lightning-button>
+                        </div>
+                    </div>
+
+                    <template if:true={isSending}>
+                        <div class="slds-align_absolute-center slds-m-top_small">
+                            <lightning-spinner alternative-text="Sending..." size="small"></lightning-spinner>
+                        </div>
+                    </template>
+                </template>
+            </template>
+
+        </template>
+
+    </div>
+</template>
