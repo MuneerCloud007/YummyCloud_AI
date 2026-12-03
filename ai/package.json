@@ -4,7 +4,8 @@
   "scripts": {
     "dev": "bun run --hot src/index.ts",
     "start": "bun run src/index.ts",
-    "cli": "bun run src/cli/cli.ts"
+    "cli": "bun run src/cli/cli.ts",
+    "bundle": "bun build src/app.ts --target=bun --format=esm --outfile src/app.bundle.js"
   },
   "dependencies": {
     "@ai-sdk/azure": "^4.0.136",
