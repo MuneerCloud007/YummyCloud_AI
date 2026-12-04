@@ -4,7 +4,7 @@
     <protected>false</protected>
     <values><field>Default_Lead_Owner_Username__c</field><value xsi:type="xsd:string">atulgupta@cloudvandana.com.mfprod</value></values>
     <values><field>Task_Assignee_Profile__c</field><value xsi:type="xsd:string">System Administrator,System Administrator Copy</value></values>
-    <values><field>Lead_Record_Type__c</field><value xsi:type="xsd:string">YummyCloud_AI</value></values>
+    <values><field>Lead_Record_Type__c</field><value xsi:type="xsd:string">Franchise_Lead</value></values>
     <values><field>Lead_Source__c</field><value xsi:type="xsd:string">WhatsApp</value></values>
     <values><field>Shared_Secret__c</field><value xsi:type="xsd:string">change-me-demo-secret</value></values>
     <values><field>Node_Named_Credential__c</field><value xsi:type="xsd:string">Node_WhatsApp_API</value></values>

@@ -140,6 +140,7 @@ public without sharing class WhatsAppLeadService {
         v.put('Email', str(p, 'email'));
         v.put('Company', str(p, 'company'));
         v.put('Product_Interested__c', str(p, 'product'));
+        v.put('AI_Lead_Summary__c', str(p, 'summary'));
 
         Map<String, Object> answers = p.get('answers') instanceof Map<String, Object>
             ? (Map<String, Object>) p.get('answers') : new Map<String, Object>();
@@ -269,7 +270,12 @@ public without sharing class WhatsAppLeadService {
         return l;
     }
 
-    /** Open (not converted) Lead by WhatsApp number, then by Phone/MobilePhone. */
+    /**
+     * Open (not converted) Lead matched ONLY by WhatsApp_Number__c (Phone/MobilePhone are ignored).
+     * The field is unique, so there is at most one Lead per number, whatever its record type; new
+     * Leads are created as the configured record type (Franchise Lead). The trigger stores the
+     * number normalized (+91...); the variants also catch numbers typed by hand before the trigger.
+     */
     @TestVisible
     private static Lead findLead(String phone) {
         String digits = phone.replaceAll('[^0-9]', '');
@@ -284,10 +290,11 @@ public without sharing class WhatsAppLeadService {
         List<Lead> found = [
             SELECT Id, OwnerId, FirstName, LastName, Email, Company, MobilePhone, Phone,
                    WhatsApp_Number__c, Product_Interested__c, Chat_Mode__c, WhatsApp_Task_Created__c,
-                   Question_1__c, Question_2__c, Question_3__c, Question_4__c, Question_5__c
+                   Question_1__c, Question_2__c, Question_3__c, Question_4__c, Question_5__c,
+                   AI_Lead_Summary__c
             FROM Lead
             WHERE IsConverted = FALSE
-              AND (WhatsApp_Number__c IN :variants OR MobilePhone IN :variants OR Phone IN :variants)
+              AND WhatsApp_Number__c IN :variants
             ORDER BY CreatedDate DESC
             LIMIT 20
         ];

@@ -12,7 +12,7 @@ import { waitUntil } from '@vercel/functions'
 import { APICallError, type ModelMessage } from 'ai'
 import { getMemoryContext, rememberTurn } from '../memory'
 import { franchiseAgent } from './franchise.agent'
-import { syncLeadToSalesforce } from './salesforce-sync'
+import { answersComplete, syncLeadToSalesforce } from './salesforce-sync'
 import { getChatState, renderStateForPrompt } from './state-machine'
 import {
   countAsked,
@@ -80,6 +80,9 @@ export async function handleIncomingMessage(msg: IncomingMessage): Promise<ChatR
     getMemoryContext(contact.phone_number, text),
     countAsked(contact.id, 'name'),
   ])
+  // 4b. Salesforce: create the Lead right away on the first message (phone only), in the background
+  if (!lead.salesforce_lead_id) waitUntil(syncLeadToSalesforce(lead.id, contact.id, 'create'))
+
   // State machine: stage + the exact next question (derived from the database every turn)
   const state = getChatState({
     lead,
@@ -128,12 +131,12 @@ export async function handleIncomingMessage(msg: IncomingMessage): Promise<ChatR
   const savedReply = await insertMessage({ conversationId: conversation.id, sender: 'ai', content: reply, metadata })
   if (!metadata.fallback) await rememberTurn(contact.phone_number, text, reply, { conversationId: conversation.id })
 
-  // 8. Salesforce: create the Lead on first contact, then push new answers (fills empty fields only;
-  //    Salesforce creates the follow-up Task when all 5 are in). Runs after the reply, never blocks it.
+  // 8. Salesforce, after the reply (never blocks it): one full update — name, the 5 answers, product and
+  //    the AI summary — on the turn the last answer was saved. Salesforce fills only empty fields and
+  //    creates the follow-up Task. (The Lead itself was created on the first message, step 4b.)
   const latestLead = await getLead(lead.id)
-  const tools = (metadata.tools as string[] | undefined) ?? []
-  if (!latestLead.salesforce_lead_id || tools.includes('saveAnswers') || tools.includes('completeQualification')) {
-    waitUntil(syncLeadToSalesforce(lead.id, contact.id))
+  if (!answersComplete(lead) && answersComplete(latestLead)) {
+    waitUntil(syncLeadToSalesforce(lead.id, contact.id, 'full', conversation.id))
   }
 
   return {

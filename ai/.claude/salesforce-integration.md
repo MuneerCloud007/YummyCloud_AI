@@ -32,7 +32,7 @@ Content-Type: application/json
 
 | `event` | When Node sends it | Body |
 |---|---|---|
-| `lead_update` | Whenever the name or an answer is saved (e.g. after `saveAnswers`), and once more after `completeQualification` | see below |
+| `lead_update` | (1) First message: phone only → Lead created at once. (2) Once, when all 5 answers are saved: name + answers + product + `summary`. (3) On handover: name + answers so far | see below |
 | `handover` | Bot wants a human (prospect asks for one, escalation) | `{ "event": "handover", "phone": "+91…" }` |
 | `new_message` | Optional: on every inbound message, to keep "Last WhatsApp Message At" on the Lead | `{ "event": "new_message", "phone": "+91…", "timestamp": "<unix seconds or ISO 8601>" }` |
 
@@ -44,6 +44,7 @@ Content-Type: application/json
   "name": "Ravi Kumar",
   "email": "ravi@example.com",
   "product": "Cloud Kitchen",
+  "summary": "AI summary of the chat (→ AI Lead Summary)",
   "answers": {
     "q1": "Baner, Pune, Maharashtra",
     "q2": "₹5–15 Lakhs",
@@ -67,7 +68,8 @@ Content-Type: application/json
 Every field is optional except `event` and `phone`. Send only what you have.
 
 Salesforce rules:
-- **No Lead for the phone** → creates one: owner **Atul Gupta**, record type **YummyCloud AI**, Lead Source **WhatsApp**, Chat Mode **Bot**.
+- The Lead is found ONLY by **WhatsApp Number** (unique field; Phone/MobilePhone are ignored).
+- **No Lead for the number** → creates one: owner **Atul Gupta**, record type **Franchise Lead**, Lead Source **WhatsApp**, Chat Mode **Bot**.
 - **Lead exists** → fills **only empty fields**; never overwrites a value already on the Lead.
 - **All 5 answers filled** → creates **one** follow-up Task (random active System Administrator, High priority, due today) and notifies the Lead owner. Never twice for the same Lead.
 

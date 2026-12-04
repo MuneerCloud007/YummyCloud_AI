@@ -16,6 +16,8 @@ export type InboundEvent =
       name?: string
       email?: string
       product?: string
+      /** AI summary of the chat → Lead.AI_Lead_Summary__c */
+      summary?: string
       answers?: Partial<Record<'q1' | 'q2' | 'q3' | 'q4' | 'q5', string>>
     }
   | { event: 'handover'; phone: string }

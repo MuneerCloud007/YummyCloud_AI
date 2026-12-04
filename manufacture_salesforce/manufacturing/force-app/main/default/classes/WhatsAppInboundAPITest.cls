@@ -8,7 +8,7 @@ private class WhatsAppInboundAPITest {
             DeveloperName = 'Default',
             Default_Lead_Owner_Username__c = UserInfo.getUserName(),
             Task_Assignee_Profile__c = 'System Administrator, System Administrator Copy',
-            Lead_Record_Type__c = 'YummyCloud_AI',
+            Lead_Record_Type__c = 'Franchise_Lead',
             Lead_Source__c = 'WhatsApp',
             Shared_Secret__c = 'test-secret',
             HMAC_Enabled__c = hmac,
@@ -16,6 +16,10 @@ private class WhatsAppInboundAPITest {
         );
         WhatsAppConfig.testOverride = c;
         return c;
+    }
+
+    private static Id rt(String developerName) {
+        return Schema.SObjectType.Lead.getRecordTypeInfosByDeveloperName().get(developerName).getRecordTypeId();
     }
 
     private static Map<String, Object> call(Map<String, Object> payload, Map<String, String> headers) {
@@ -71,7 +75,7 @@ private class WhatsAppInboundAPITest {
         Assert.areEqual('Kumar', l.LastName);
         Assert.areEqual(UserInfo.getUserId(), l.OwnerId);
         Assert.areEqual('WhatsApp', l.LeadSource);
-        Assert.areEqual('YummyCloud_AI', l.RecordType.DeveloperName);
+        Assert.areEqual('Franchise_Lead', l.RecordType.DeveloperName);
         Assert.areEqual(PHONE, l.WhatsApp_Number__c);
         Assert.areEqual('Oven X', l.Product_Interested__c);
         Assert.areEqual('Yes', l.Question_1__c);
@@ -82,8 +86,8 @@ private class WhatsAppInboundAPITest {
     @IsTest
     static void fillsOnlyEmptyFieldsOnExistingLead() {
         config(false);
-        insert new Lead(LastName = 'Sharma', Company = 'Acme', MobilePhone = '9876543210',
-                        Product_Interested__c = 'Original', Question_1__c = 'Keep');
+        insert new Lead(LastName = 'Sharma', Company = 'Acme', WhatsApp_Number__c = '98765 43210',
+                        RecordTypeId = rt('Franchise_Lead'), Product_Interested__c = 'Original', Question_1__c = 'Keep');
         Test.startTest();
         Map<String, Object> out = leadUpdate(new Map<String, Object>{
             'name' => 'Other Name', 'product' => 'New', 'answers' => new Map<String, Object>{ 'q1' => 'Overwrite?', 'q2' => 'Filled' }
@@ -97,7 +101,7 @@ private class WhatsAppInboundAPITest {
         Assert.areEqual('Original', l.Product_Interested__c);
         Assert.areEqual('Keep', l.Question_1__c);
         Assert.areEqual('Filled', l.Question_2__c);
-        Assert.areEqual(PHONE, l.WhatsApp_Number__c, 'Matched by mobile, then WhatsApp number stored');
+        Assert.areEqual(PHONE, l.WhatsApp_Number__c, 'Typed number was normalized by the trigger and matched');
     }
 
     @IsTest
@@ -228,7 +232,7 @@ private class WhatsAppInboundAPITest {
     @IsTest
     static void triggerNormalizesWhatsAppNumberAndMatches() {
         config(false);
-        insert new Lead(LastName = 'Manual', Company = 'Acme', WhatsApp_Number__c = '+91 98765-43210');
+        insert new Lead(LastName = 'Manual', Company = 'Acme', WhatsApp_Number__c = '+91 98765-43210', RecordTypeId = rt('Franchise_Lead'));
         Assert.areEqual(PHONE, [SELECT WhatsApp_Number__c FROM Lead].WhatsApp_Number__c);
         Map<String, Object> out = leadUpdate(new Map<String, Object>{ 'answers' => new Map<String, Object>{ 'q1' => 'Pune' } });
         Assert.areEqual(false, out.get('created'), 'Hand-made Lead must be matched, not duplicated');
@@ -236,16 +240,40 @@ private class WhatsAppInboundAPITest {
     }
 
     @IsTest
-    static void matchesOldLeadWithSpacedNumber() {
+    static void ignoresPhoneAndMobilePhone() {
         config(false);
-        Lead old = new Lead(LastName = 'Old', Company = 'Acme');
-        insert old;
-        // Phone is not normalised by the trigger, like numbers saved before it existed
-        update new Lead(Id = old.Id, Phone = '+91 98765 43210');
+        insert new Lead(LastName = 'PhoneOnly', Company = 'Acme', Phone = '+91 98765 43210', MobilePhone = '9876543210',
+                        RecordTypeId = rt('Franchise_Lead'));
         Map<String, Object> out = leadUpdate(new Map<String, Object>{ 'answers' => new Map<String, Object>{ 'q2' => 'B' } });
-        Assert.areEqual(false, out.get('created'));
+        Assert.areEqual(true, out.get('created'), 'Only WhatsApp_Number__c identifies the Lead');
+        Assert.areEqual(2, [SELECT COUNT() FROM Lead]);
+        Assert.isNull([SELECT Question_2__c FROM Lead WHERE LastName = 'PhoneOnly'].Question_2__c);
+        Assert.areEqual('Franchise_Lead', [SELECT RecordType.DeveloperName FROM Lead WHERE Id = :(Id) out.get('leadId')].RecordType.DeveloperName);
+    }
+
+    @IsTest
+    static void whatsAppNumberIsUniqueAcrossRecordTypes() {
+        config(false);
+        insert new Lead(LastName = 'OtherType', Company = 'Acme', WhatsApp_Number__c = PHONE, RecordTypeId = rt('B2B_Lead'));
+        Map<String, Object> out = leadUpdate(new Map<String, Object>{ 'answers' => new Map<String, Object>{ 'q2' => 'B' } });
+        Assert.areEqual(false, out.get('created'), 'The number already belongs to a Lead: update it, never duplicate');
         Assert.areEqual(1, [SELECT COUNT() FROM Lead]);
-        Assert.areEqual('B', [SELECT Question_2__c FROM Lead].Question_2__c);
+    }
+
+    @IsTest
+    static void savesSummaryAndKeepsRealName() {
+        config(false);
+        leadUpdate(new Map<String, Object>{ 'name' => 'Asha Rao' });
+        Test.startTest();
+        Map<String, Object> out = leadUpdate(new Map<String, Object>{
+            'name' => 'Someone Else', 'summary' => 'Wants a cloud kitchen in Pune.'
+        });
+        Test.stopTest();
+        Lead l = [SELECT FirstName, LastName, AI_Lead_Summary__c FROM Lead];
+        Assert.areEqual('Asha', l.FirstName);
+        Assert.areEqual('Rao', l.LastName, 'A real name is never overwritten');
+        Assert.areEqual('Wants a cloud kitchen in Pune.', l.AI_Lead_Summary__c);
+        Assert.isTrue(((List<Object>) out.get('updatedFields')).contains('AI_Lead_Summary__c'));
     }
 
     @IsTest

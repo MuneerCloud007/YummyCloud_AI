@@ -95302,21 +95302,57 @@ function salesforceAnswers(lead) {
     answers.q5 = q5;
   return answers;
 }
-async function syncLeadToSalesforce(leadId, contactId) {
+function answersComplete(lead) {
+  return Object.keys(salesforceAnswers(lead)).length === 5;
+}
+var SUMMARY_INSTRUCTIONS = `You write a short internal summary of a WhatsApp chat between Amun (Yummy Cloud's franchise
+assistant) and a franchise prospect, for the sales team in Salesforce.
+Plain text, no markdown, at most 8 short lines. Cover: who the prospect is, location, budget, franchise type,
+property, timeline, their questions or concerns, and how interested they seem. Add one line "Next step:" with
+what the team should do. Only use facts from the chat; never invent amounts or promises.`;
+async function summarizeConversation(conversationId) {
+  try {
+    const history = await getRecentMessages(conversationId, 100);
+    const transcript = history.map((m) => `${m.sender === "user" ? "Prospect" : m.sender === "ai" ? "Amun" : m.sender === "human_agent" ? "Agent" : "System"}: ${m.content}`).join(`
+`);
+    if (!transcript)
+      return null;
+    const { text: text2 } = await generateText({
+      model,
+      providerOptions: modelProviderOptions,
+      instructions: SUMMARY_INSTRUCTIONS,
+      prompt: `Chat:
+${transcript}`
+    });
+    return text2.trim() || null;
+  } catch (err) {
+    console.error("[salesforce] summary failed:", err.message);
+    return null;
+  }
+}
+async function syncLeadToSalesforce(leadId, contactId, mode = "partial", conversationId) {
   if (!isSalesforceConfigured())
     return null;
   try {
     const [lead, contact] = await Promise.all([getLead(leadId), getContact(contactId)]);
-    const answers = salesforceAnswers(lead);
-    const payload = { event: "lead_update", phone: contact.phone_number, answers };
-    if (contact.name)
-      payload.name = contact.name;
-    if (answers.q3)
-      payload.product = answers.q3;
+    const payload = { event: "lead_update", phone: contact.phone_number };
+    if (mode !== "create") {
+      const answers = salesforceAnswers(lead);
+      payload.answers = answers;
+      if (contact.name)
+        payload.name = contact.name;
+      if (answers.q3)
+        payload.product = answers.q3;
+    }
+    if (mode === "full" && conversationId) {
+      const summary = await summarizeConversation(conversationId);
+      if (summary)
+        payload.summary = summary;
+    }
     const result = await sendInboundEvent(payload);
     if (result.leadId && result.leadId !== lead.salesforce_lead_id)
       await setSalesforceLeadId(lead.id, result.leadId);
-    console.log(`[salesforce] lead_update ${contact.phone_number}: ${result.created ? "created" : "updated"} ${result.leadId}` + (result.updatedFields?.length ? ` (${result.updatedFields.join(", ")})` : "") + (result.taskId ? ` \u2014 follow-up Task ${result.taskId}` : ""));
+    console.log(`[salesforce] lead_update (${mode}) ${contact.phone_number}: ${result.created ? "created" : "updated"} ${result.leadId}` + (result.updatedFields?.length ? ` (${result.updatedFields.join(", ")})` : "") + (result.taskId ? ` \u2014 follow-up Task ${result.taskId}` : ""));
     return result;
   } catch (err) {
     console.error("[salesforce] lead_update failed:", err.message);
@@ -95327,7 +95363,7 @@ async function notifyHandover(leadId, contactId) {
   if (!isSalesforceConfigured())
     return false;
   try {
-    await syncLeadToSalesforce(leadId, contactId);
+    await syncLeadToSalesforce(leadId, contactId, "partial");
     const contact = await getContact(contactId);
     await sendInboundEvent({ event: "handover", phone: contact.phone_number });
     console.log(`[salesforce] handover ${contact.phone_number}`);
@@ -95505,6 +95541,8 @@ async function handleIncomingMessage(msg) {
     getMemoryContext(contact.phone_number, text2),
     countAsked(contact.id, "name")
   ]);
+  if (!lead.salesforce_lead_id)
+    import_functions.waitUntil(syncLeadToSalesforce(lead.id, contact.id, "create"));
   const state = getChatState({
     lead,
     contactName: contact.name,
@@ -95546,9 +95584,8 @@ async function handleIncomingMessage(msg) {
   if (!metadata.fallback)
     await rememberTurn(contact.phone_number, text2, reply, { conversationId: conversation.id });
   const latestLead = await getLead(lead.id);
-  const tools = metadata.tools ?? [];
-  if (!latestLead.salesforce_lead_id || tools.includes("saveAnswers") || tools.includes("completeQualification")) {
-    import_functions.waitUntil(syncLeadToSalesforce(lead.id, contact.id));
+  if (!answersComplete(lead) && answersComplete(latestLead)) {
+    import_functions.waitUntil(syncLeadToSalesforce(lead.id, contact.id, "full", conversation.id));
   }
   return {
     status: "replied",
