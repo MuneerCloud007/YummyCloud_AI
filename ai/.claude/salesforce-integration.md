@@ -96,7 +96,7 @@ Store `leadId` in `leads.salesforce_lead_id`.
 
 Salesforce calls these from the Lead page chat (LWC) through the Named Credential **Node_WhatsApp_API**.
 
-- Base URL: the ngrok URL for now (`https://b221-….ngrok-free.app`). Update it in Setup → Named Credentials when it changes.
+- Base URL: `https://rubag-app.switzerlandnorth.cloudapp.azure.com/yummyAi` (Azure VM, nginx strips `/yummyAi` and proxies to the app on port 6060). Set in Setup → Named Credentials.
 - Every request carries:
   - `x-api-key: <key>` — Node must check it against an env var, e.g. `SALESFORCE_API_KEY`. The same value goes into Setup → Named Credentials → External Credentials → **Node WhatsApp API** → principal **NodeApi** → parameter **ApiKey**.
   - `ngrok-skip-browser-warning: true`
